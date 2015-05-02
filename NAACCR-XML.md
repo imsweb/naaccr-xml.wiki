@@ -1,5 +1,3 @@
-# NAACCR XML
-
 While the NAACCR flat-file format has successfully served the NAACCR community for more than 15 years, some of its limitations became apparent in the recent years:
 * Repeated demographic data for each tumor.
 * Not enough space for large text fields.
