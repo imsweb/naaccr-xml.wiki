@@ -18,7 +18,9 @@ Using an XML-based format comes with some benefits:
 
 ## Task Force website
 
-All the documents created by the Task Force are available on its website: [http://naaccrxml.org/](http://naaccrxml.org/).
+All the documents created by the Task Force are available on its website: 
+
+[http://naaccrxml.org/](http://naaccrxml.org/).
 
 ## The NAACCR XML Utility Tool
 
