@@ -26,8 +26,8 @@ All the documents created by the Task Force are available on its website:
 
 To allow the new XML format to be evaluated, the Task Force designed a tool to convert flat files into XML and vice-versa.
 
-[Download latest version)](https://github.com/depryf/naaccr-xml/releases)
+The tool can be downloaded from the [release](https://github.com/depryf/naaccr-xml/releases) section of this project; select the latest version of the "naaccr-xml-X.X-all.jar file.
 
-The tool requires a Java framework. Once you downloaded the file, double-clicking it to start the tool.
+The tool requires a Java framework. Once you downloaded the file, double-clicking it to start the application.
 
 If you need more help about the interface, consult the help page under the Help menu.
