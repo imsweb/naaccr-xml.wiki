@@ -16,14 +16,16 @@ Using an XML-based format comes with some benefits:
 * State or registry-specific items can easily be defined and added to the format.
 * An XML-based format can be extended to support other structured data embedded within the standard data.
 
+## Task Force website
+
+All the documents created by the Task Force are available on its website: [http://naaccrxml.org/](http://naaccrxml.org/).
+
 ## The NAACCR XML Utility Tool
 
 To allow the new XML format to be evaluated, the Task Force designed a tool to convert flat files into XML and vice-versa.
 
-[Download version 0.5 (beta)](https://github.com/depryf/naaccr-xml/releases/download/v0.5/naaccr-xml-0.5-all.jar)
+[Download latest version)](https://github.com/depryf/naaccr-xml/releases)
 
 The tool requires a Java framework. Once you downloaded the file, double-clicking it to start the tool.
 
-The two main functionalities that the tool offers are converting flat file to XML and XML to flat file; both of them comes with a few options.
-
-![](https://github.com/depryf/naaccr-xml/blob/master/docs/screenshots/flat-to-xml.png)
+If you need more help about the interface, consult the help page under the Help menu.
