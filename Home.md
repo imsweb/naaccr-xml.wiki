@@ -6,7 +6,7 @@ For the latest specifications of the standard, visit the official [NAACCR XML we
 ## Table of Content
 - [NAACCR XML Utility (standalone program)](https://github.com/imsweb/naaccr-xml/wiki/NAACCR-XML-Utility-Tool)
 - [Sample files](https://github.com/imsweb/naaccr-xml/wiki/Sample-files)
-- User-defined dictionaries
+- [NAACCR XML Dictionaries](https://github.com/imsweb/naaccr-xml/wiki/NAACCR-XML-Dictionaries)
 - [W3C XSD files](https://github.com/imsweb/naaccr-xml/wiki/W3C-XSD-files)
 - XML namespaces
 - XML extensions
