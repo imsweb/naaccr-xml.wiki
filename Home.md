@@ -8,6 +8,6 @@ For the latest specifications of the standard, visit the official [NAACCR XML we
 - [2: Sample files](https://github.com/imsweb/naaccr-xml/wiki/2:-Sample-files)
 - [3: NAACCR XML Dictionaries](https://github.com/imsweb/naaccr-xml/wiki/3:-NAACCR-XML-Dictionaries)
 - [4: W3C XSD files](https://github.com/imsweb/naaccr-xml/wiki/4:-W3C-XSD-files)
-- XML namespaces
+- [5: XML namespaces](https://github.com/imsweb/naaccr-xml/wiki/5:-XML-Namespaces)
 - XML extensions
 
