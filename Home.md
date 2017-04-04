@@ -4,10 +4,10 @@ This wiki provides extra information about the NAACCR XML Java library and the s
 For the latest specifications of the standard, visit the official [NAACCR XML website](https://www.naaccr.org/xml-data-exchange-standard/).
 
 ## Table of Content
-- [NAACCR XML Utility (standalone program)](https://github.com/imsweb/naaccr-xml/wiki/1:-NAACCR-XML-Utility-Tool)
-- [Sample files](https://github.com/imsweb/naaccr-xml/wiki/2:-Sample-files)
-- [NAACCR XML Dictionaries](https://github.com/imsweb/naaccr-xml/wiki/3:-NAACCR-XML-Dictionaries)
-- [W3C XSD files](https://github.com/imsweb/naaccr-xml/wiki/4:-W3C-XSD-files)
+- [1: NAACCR XML Utility (standalone program)](https://github.com/imsweb/naaccr-xml/wiki/1:-NAACCR-XML-Utility-Tool)
+- [2: Sample files](https://github.com/imsweb/naaccr-xml/wiki/2:-Sample-files)
+- [3: NAACCR XML Dictionaries](https://github.com/imsweb/naaccr-xml/wiki/3:-NAACCR-XML-Dictionaries)
+- [4: W3C XSD files](https://github.com/imsweb/naaccr-xml/wiki/4:-W3C-XSD-files)
 - XML namespaces
 - XML extensions
 
