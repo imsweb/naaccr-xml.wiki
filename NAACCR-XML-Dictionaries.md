@@ -13,3 +13,16 @@ All those files can be found in the [resources folder](https://github.com/imsweb
 
 ## Creating your own user dictionary
 There is currently no tool to create user dictionaries, so you will need to create it by hand. This project contains many samples of user dictionaries in its [test folder](https://github.com/imsweb/naaccr-xml/tree/master/src/test/resources/data).
+
+## Naming convention for new data items
+The project contains a utility class ([NaaccrXmlDictionaryUtils](https://github.com/imsweb/naaccr-xml/blob/master/src/main/java/com/imsweb/naaccrxml/NaaccrXmlDictionaryUtils.java))
+ to read, write and validate a given dictionary file. Note that there is no syntax differences between a base dictionary and a user-defined one, but they do use a different validation logic.
+
+That utility class also contains a method to create a NAACCR ID (used for the "naaccrId" attribute) from a given item name using the following rules:
+
+1. Spaces, dashes, slashes periods and underscores are considered as word separators and replaced by a single space
+2. Anything in parenthesis is removed (along with the parenthesis)
+3. Any non-digit and non-letter character is removed
+4. The result is split by spaces
+5. The first part is un-capitalized, the other parts are capitalized
+6. All the parts are concatenated back together
