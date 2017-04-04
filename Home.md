@@ -4,7 +4,7 @@ This wiki provides extra information about the NAACCR XML Java library and the s
 For the latest specifications of the standard, visit the official [NAACCR XML website](https://www.naaccr.org/xml-data-exchange-standard/).
 
 ## Table of Content
-- NAACCR XML Utility program
+- NAACCR XML Utility (standlone program)
 - Sample files
 - User-defined dictionaries
 - W3C XSD files
