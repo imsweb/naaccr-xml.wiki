@@ -16,7 +16,7 @@ There is no installation procedure. The file downloaded in the previous step is 
 To run the tool, just double-click the JAR file you downloaded. If that doesn't start the program, open a DOS prompt, navigate to the folder containing the JAR file and type "java -jar naaccr-xml-x.x-all.jar" (without the quotes) where x.x is the version you downloaded, followed by Enter.
 
 ## Using the Tool
-The tool itself doesn't contain help, but every feature is has is very self-explanatory. You can use it for the following:
+The tool itself contains a help page and every feature is has is also very self-explanatory. You can use the tool for the following purposes:
 - Translating a given fixed-column NAACCR file to the corresponding NAACCR XML file.
 - Translating a given NAACCR XML file to the corresponding fixed-column NAACCR file.
 - Validating a given NAACCR XML file.
