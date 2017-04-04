@@ -1,5 +1,3 @@
-# NAACCR XML Wiki Homepage
-
 This wiki provides extra information about the NAACCR XML Java library and the standard itself.
 
 ## Latest Specifications
