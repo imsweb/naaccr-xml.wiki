@@ -1,4 +1,4 @@
-This wiki provides extra information about the NAACCR XML Java library and the standard itself.
+This wiki provides information about the NAACCR XML Java library and the standard it implements.
 
 ## Latest Specifications
 For the latest specifications of the standard, visit the official [NAACCR XML website](https://www.naaccr.org/xml-data-exchange-standard/).
