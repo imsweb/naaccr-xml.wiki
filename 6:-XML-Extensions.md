@@ -37,20 +37,20 @@ The three first classes are used in the NaaccrData extension (appearing once in 
 
 The next class is used in the Patient extension (once per patient); here is the XML it represents:
 ```xml
-        <ext:PatientSummary>
-            <ext:MatchingMethod>Patient Matching Algorithm #1</ext:MatchingMethod>
-            <ext:MatchingScore>0</ext:MatchingScore>
-            <ext:MatchingIdentifier>PAT-XXX</ext:MatchingIdentifier>
-        </ext:PatientSummary>
+    <ext:PatientSummary>
+        <ext:MatchingMethod>Patient Matching Algorithm #1</ext:MatchingMethod>
+        <ext:MatchingScore>0</ext:MatchingScore>
+        <ext:MatchingIdentifier>PAT-XXX</ext:MatchingIdentifier>
+    </ext:PatientSummary>
 ```
 
 And the final class is the same type of information but for a given tumor; here is the XML it represents:
 ```xml
-            <ext:TumorSummary>
-                <ext:MatchingMethod>Tumor Matching Algorithm #1</ext:MatchingMethod>
-                <ext:MatchingScore>0</ext:MatchingScore>
-                <ext:MatchingIdentifier>TUM-YYY</ext:MatchingIdentifier>
-            </ext:TumorSummary>
+    <ext:TumorSummary>
+        <ext:MatchingMethod>Tumor Matching Algorithm #1</ext:MatchingMethod>
+        <ext:MatchingScore>0</ext:MatchingScore>
+        <ext:MatchingIdentifier>TUM-YYY</ext:MatchingIdentifier>
+    </ext:TumorSummary>
 ```
 
 ## Step 2 - Create the data
@@ -148,4 +148,56 @@ And finally, we are now able to read the data file we just created and output so
             TumorSummary tumSum = (TumorSummary)pat.getTumors().get(0).getExtension();
             System.out.println(" > first tumor matching method: " + tumSum.getMatchingMethod());
         }
+```
+
+Here is the output of that code:
+
+```
+total number of processed patients: 25
+total number of processed tumors:25
+ > first patient matching method: Patient Matching Algorithm #1
+ > first tumor matching method: Tumor Matching Algorithm #1
+```
+
+For reference, here is the XML file created by the writing step (for readability, only one patient has been retained instead of the 25 defined in the code):
+
+```xml
+<?xml version="1.0"?>
+
+<NaaccrData 
+  baseDictionaryUri="http://naaccr.org/naaccrxml/naaccr-dictionary-160.xml" 
+  recordType="A" 
+  timeGenerated="2017-04-05T10:07:57.444-04:00" 
+  specificationVersion="1.1" 
+  xmlns="http://naaccr.org/naaccrxml" 
+  xmlns:ext="http://demo.org">
+    <ext:OverallSummary>
+        <ext:Patient>
+            <ext:NumberRejected>1</ext:NumberRejected>
+            <ext:NumberProcessed>25</ext:NumberProcessed>
+            <ext:NumberMatched>24</ext:NumberMatched>
+        </ext:Patient>
+        <ext:Tumor>
+            <ext:NumberRejected>1</ext:NumberRejected>
+            <ext:NumberProcessed>25</ext:NumberProcessed>
+            <ext:NumberMatched>24</ext:NumberMatched>
+        </ext:Tumor>
+    </ext:OverallSummary>
+    <Patient>
+        <Item naaccrId="patientIdNumber">00000001</Item>
+        <ext:PatientSummary>
+            <ext:MatchingMethod>Patient Matching Algorithm #1</ext:MatchingMethod>
+            <ext:MatchingScore>0</ext:MatchingScore>
+            <ext:MatchingIdentifier>PAT-XXX</ext:MatchingIdentifier>
+        </ext:PatientSummary>
+        <Tumor>
+            <Item naaccrId="sequenceNumberCentral">01</Item>
+            <ext:TumorSummary>
+                <ext:MatchingMethod>Tumor Matching Algorithm #1</ext:MatchingMethod>
+                <ext:MatchingScore>0</ext:MatchingScore>
+                <ext:MatchingIdentifier>TUM-YYY</ext:MatchingIdentifier>
+            </ext:TumorSummary>
+        </Tumor>
+    </Patient>
+</NaaccrData>
 ```
