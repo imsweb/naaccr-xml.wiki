@@ -9,5 +9,5 @@ For the latest specifications of the standard, visit the official [NAACCR XML we
 - [3: NAACCR XML Dictionaries](https://github.com/imsweb/naaccr-xml/wiki/3:-NAACCR-XML-Dictionaries)
 - [4: W3C XSD files](https://github.com/imsweb/naaccr-xml/wiki/4:-W3C-XSD-files)
 - [5: XML Namespaces](https://github.com/imsweb/naaccr-xml/wiki/5:-XML-Namespaces)
-- XML Extensions
+- [6: XML Extensions](https://github.com/imsweb/naaccr-xml/wiki/6:-XML-Extensions)
 
