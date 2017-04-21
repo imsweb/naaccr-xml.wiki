@@ -1,5 +1,7 @@
 ## Quick download
 
+To download one of the following files, click the link, locate the "Raw" button, right-click the button and select "Save link as..." (the option might have a slightly different name in different browsers).
+
 - Version 16 [ [Base](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/naaccr-dictionary-160.xml) | 
 [User](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/user-defined-naaccr-dictionary-160.xml) | [Combined as CSV](https://github.com/imsweb/naaccr-xml/blob/master/docs/naaccr-xml-items-160.csv) ]
 - Version 15 [ [Base](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/naaccr-dictionary-150.xml) | 
