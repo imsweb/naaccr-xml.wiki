@@ -1,3 +1,13 @@
+## Quick download
+
+- Version 16 [ [Base](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/naaccr-dictionary-160.xml) | 
+[User](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/user-defined-naaccr-dictionary-160.xml) | [Combined as CSV](https://github.com/imsweb/naaccr-xml/blob/master/docs/naaccr-xml-items-160.csv) ]
+- Version 15 [ [Base](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/naaccr-dictionary-150.xml) | 
+[User](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/user-defined-naaccr-dictionary-150.xml) | [Combined as CSV](https://github.com/imsweb/naaccr-xml/blob/master/docs/naaccr-xml-items-150.csv) ]
+- Version 14 [ [Base](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/naaccr-dictionary-140.xml) | 
+[User](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/user-defined-naaccr-dictionary-140.xml) | [Combined as CSV](https://github.com/imsweb/naaccr-xml/blob/master/docs/naaccr-xml-items-140.csv) ]
+
+## Understanding the different dictionaries
 The standard defines two types of dictionaries:
 - **Base dictionaries** defining all the standard items and maintained by the NAACCR organization
 - **User dictionaries** defining state or registry-specific items and maintain by the corresponding organizations
