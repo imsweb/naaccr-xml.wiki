@@ -2,13 +2,25 @@
 
 To download one of the following files, click the link, locate the "Raw" button, right-click the button and select "Save link as..." (the option might have a slightly different name in different browsers).
 
-- Version 18 [coming soon]
+- Version 18 [ [Base](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/naaccr-dictionary-180.xml) | 
+[User](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/user-defined-naaccr-dictionary-180.xml) | [Combined as CSV](https://github.com/imsweb/naaccr-xml/blob/master/docs/naaccr-xml-items-180.csv) ]
 - Version 16 [ [Base](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/naaccr-dictionary-160.xml) | 
 [User](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/user-defined-naaccr-dictionary-160.xml) | [Combined as CSV](https://github.com/imsweb/naaccr-xml/blob/master/docs/naaccr-xml-items-160.csv) ]
 - Version 15 [ [Base](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/naaccr-dictionary-150.xml) | 
 [User](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/user-defined-naaccr-dictionary-150.xml) | [Combined as CSV](https://github.com/imsweb/naaccr-xml/blob/master/docs/naaccr-xml-items-150.csv) ]
 - Version 14 [ [Base](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/naaccr-dictionary-140.xml) | 
 [User](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/user-defined-naaccr-dictionary-140.xml) | [Combined as CSV](https://github.com/imsweb/naaccr-xml/blob/master/docs/naaccr-xml-items-140.csv) ]
+
+## Renamed NAACCR ID
+
+NAACCR ID are not supposed to change over time, but there are exceptions (when a name changes too much, or changes the meaning of the data item).
+
+Renamed IDs in version 18:
+ - Item #772 went from seerPrimaryTumor to eodPrimaryTumor
+ - Item #774 went from seerRegionalNodes to eodRegionalNodes
+ - Item #776 went from seerMets to eodMets
+ - Item #762 went from derivedSumStg2017 to derivedSummaryStage2018
+ - Item #764 went from directlyAssignedSumStg2017 to summaryStage2018
 
 ## Understanding the different dictionaries
 The standard defines two types of dictionaries:
