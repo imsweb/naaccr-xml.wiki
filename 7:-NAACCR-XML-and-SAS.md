@@ -4,7 +4,7 @@ This page contains resources related to reading/writing NAACCR XML data files wi
 
 The recommended way to handle NAACCR XML in SAS is to call a Java Archive (JAR) from the SAS program and let it do the work. Two macros were created (readNaaccrXml and writeNaaccrXml) to hide the complexity of interacting with Java code.
 
-The macros and sample programs can be found in [this GitHub project](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/write/java).
+The macros and sample programs can be found in [this GitHub project](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/java).
 
 You will need to download the NAACCR XML SAS JAR file and reference it in your SAS program. The JAR file can be found on the [release page of this GitHub project](https://github.com/imsweb/naaccr-xml/releases); it has a "-sas" suffix in its name.
 
