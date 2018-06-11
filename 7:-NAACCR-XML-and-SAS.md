@@ -47,7 +47,7 @@ Using those keys, the SAS program can merge the three levels into one big data s
 
 Unfortunately, that method gets slow for large data files.
 
-One way to make it faster is to limit the number of variables that the XML Mapper needs to process. That requires a new XML Mapper file defining only a subset of the variables. The [https://github.com/imsweb/naaccr-xml/wiki/1:-NAACCR-XML-Utility-Tool](NAACCR XML Utility tool) has a feature to create those minimal definition files using a GUI where the user can select the variables from a list.
+One way to make it faster is to limit the number of variables that the XML Mapper needs to process. That requires a new XML Mapper file defining only a subset of the variables. The [NAACCR XML Utility tool](https://github.com/imsweb/naaccr-xml/wiki/1:-NAACCR-XML-Utility-Tool) has a feature to create those minimal definition files using a GUI where the user can select the variables from a list.
 
 ## Writing NAACCR XML using a tagset
 
