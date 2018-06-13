@@ -1,6 +1,6 @@
 This page contains resources related to reading/writing NAACCR XML data files with SAS. The content of this page and any resources it links to are not officially endorsed by any standard setters (including the NAACCR organization).
 
-[NAACCR 2018 oral presentation on NAACCR XML and SAS (PDF)](https://github.com/imsweb/naaccr-xml/blob/master/docs/sas/NAACCR2018_depry.pdf)
+Feel free to checkout this [NAACCR 2018 oral presentation (PDF)](https://github.com/imsweb/naaccr-xml/blob/master/docs/sas/NAACCR2018_depry.pdf) about NAACCR XML and SAS.
 
 ## Reading/Writing NAACCR XML using Java
 
