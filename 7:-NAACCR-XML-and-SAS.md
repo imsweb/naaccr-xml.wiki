@@ -12,7 +12,7 @@ You will need to download the NAACCR XML SAS JAR file and reference it in your S
 
 With the macros and JAR file available to the SAS program, a typical call to the read macro will look like this:
 ```text
-%include "read_naaccr_xml_macro_1.0.sas";
+%include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
   libpath="naaccr-xml-4.9-sas.jar",
   sourcefile="source.xml.gz",
@@ -26,7 +26,7 @@ Note that the only required parameters are the path to the library and the sourc
 
 Calling the write macro is very similar:
 ```text
-%include "write_naaccr_xml_macro_1.0.sas";
+%include "write_naaccr_xml_macro.sas";
 %writeNaaccrXml(
   libpath="naaccr-xml-4.9-sas.jar",
   targetfile="target.xml.gz",
