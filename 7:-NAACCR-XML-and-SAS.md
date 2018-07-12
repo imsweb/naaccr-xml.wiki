@@ -14,7 +14,7 @@ With the macros and JAR file available to the SAS program, a typical call to the
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
-  libpath="naaccr-xml-4.9-sas.jar",
+  libpath="naaccr-xml-4.10-sas.jar",
   sourcefile="source.xml.gz",
   naaccrversion="180", 
   recordtype="I",
@@ -28,7 +28,7 @@ Calling the write macro is very similar:
 ```text
 %include "write_naaccr_xml_macro.sas";
 %writeNaaccrXml(
-  libpath="naaccr-xml-4.9-sas.jar",
+  libpath="naaccr-xml-4.10-sas.jar",
   targetfile="target.xml.gz",
   naaccrversion="180", 
   recordtype="I",
@@ -36,6 +36,12 @@ Calling the write macro is very similar:
 );
 ```
 Again, the only required parameters are the path to the library and the target file.
+
+A few things to keep in mind:
+- This solution create a temporary CSV file and let SAS imports that file; it uses the same trick to re-create the data file.
+- The current solution doesn't support user-defined dictionaries and so only standard items can appear in the data files. Support for non-standard items will be added in a future release.
+- New lines are translated are translated into the "::" characters and back into new lines when the file is re-created; that means new lines can't be used in analysis within SAS.
+- SAS imposes a restriction of 32 characters for its variable names but several NAACCR IDs are longer than that. This solution truncates any ID that is longer than 32 characters; it uses the first 30 characters followed by the "_X" suffix where X is a sequence (starting at 0) to deal with cases where the first 30 characters are not unique.
 
 Other solutions were considered; they worked well on small files but didn't handle large ones very well. Those solutions are explained in the next sections.
 
