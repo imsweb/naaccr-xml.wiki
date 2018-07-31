@@ -8,18 +8,19 @@ The recommended way to handle NAACCR XML in SAS is to call a Java Archive (JAR) 
 
 The macros and sample programs can be found in [this GitHub project](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/java).
 
-You will need to download the NAACCR XML SAS JAR file and reference it in your SAS program. The JAR file can be found on the [release page of this GitHub project](https://github.com/imsweb/naaccr-xml/releases); it has a "-sas" suffix in its name.
+You will need to download the NAACCR XML SAS JAR file and reference it in your SAS program. The JAR file can be found on the [release page of this GitHub project](https://github.com/imsweb/naaccr-xml/releases); it has a "-sas" suffix in its name. For convenience, the two macros are also available on that release page.
 
 With the macros and JAR file available to the SAS program, a typical call to the read macro will look like this:
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
-  libpath="naaccr-xml-4.10-sas.jar",
+  libpath="naaccr-xml-4.11-sas.jar",
   sourcefile="source.xml.gz",
   naaccrversion="180", 
   recordtype="I",
   dataset=fromxml,
-  items="patientIdNumber,primarySite"
+  items="patientIdNumber,primarySite",
+  dictfile="my-dictionary.csv"
 );
 ```
 Note that the only required parameters are the path to the library and the source file. Others have a default.
@@ -28,20 +29,21 @@ Calling the write macro is very similar:
 ```text
 %include "write_naaccr_xml_macro.sas";
 %writeNaaccrXml(
-  libpath="naaccr-xml-4.10-sas.jar",
+  libpath="naaccr-xml-4.11-sas.jar",
   targetfile="target.xml.gz",
   naaccrversion="180", 
   recordtype="I",
-  dataset=fromxml
+  dataset=fromxml,
+  dictfile="my-dictionary.csv"
 );
 ```
 Again, the only required parameters are the path to the library and the target file.
 
 A few things to keep in mind:
 - This solution create a temporary CSV file and let SAS imports that file; it uses the same trick to re-create the data file.
-- The current solution doesn't support user-defined dictionaries and so only standard items can appear in the data files. Support for non-standard items will be added in a future release.
+- The current solution supports a single user-defined dictionary; the file must be in the CSV format. The Standalone GUI (also available on the release page) has a menu item to save a given XML dictionary as a CSV file with the format that is expected by the macros.
 - New lines are translated are translated into the "::" characters and back into new lines when the file is re-created; that means new lines can't be used in analysis within SAS.
-- SAS imposes a restriction of 32 characters for its variable names but several NAACCR IDs are longer than that. This solution truncates any ID that is longer than 32 characters; it uses the first 30 characters followed by the "_X" suffix where X is a sequence (starting at 0) to deal with cases where the first 30 characters are not unique.
+- SAS imposes a restriction of 32 characters for its variable names but several NAACCR IDs are longer than that. This solution truncates any ID that is longer than 32 characters; it uses the first 30 characters followed by the "_X" suffix where X is a sequence (starting at 0) to deal with cases where the first 30 characters are not unique. The SAS log file will contain a list of the IDs that were truncated during the reading process.
 
 Other solutions were considered; they worked well on small files but didn't handle large ones very well. Those solutions are explained in the next sections.
 
