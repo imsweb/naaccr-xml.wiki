@@ -1,5 +1,7 @@
 The NAACCR XML Java project contains a standalone GUI that provides a more user-friendly environment for processing XML files.
 
+*As of version 5.0, the tool does not require Java to be installed on your computer. Instead it uses its own embedded runtime environment. That is true only for Windows machines.*
+
 ## Downloading the Tool
 To download the tool, follow the following steps:
 - Check the [releases page](https://github.com/imsweb/naaccr-xml/releases) and locate the latest version that is available.
