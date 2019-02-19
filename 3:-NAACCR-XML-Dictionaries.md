@@ -45,7 +45,7 @@ The project contains a utility class ([NaaccrXmlDictionaryUtils](https://github.
 
 That utility class also contains a method to create a NAACCR ID (used for the "naaccrId" attribute) from a given item name using the following rules:
 
-1. Spaces, dashes, slashes periods and underscores are considered as word separators and replaced by a single space.
+1. Spaces, dashes, slashes, periods, underscores and ampersand are considered as word separators and replaced by a single space.
 2. Anything in parenthesis is removed (along with the parenthesis).
 3. Any non-digit and non-letter character is removed.
 4. The result is split by spaces (called words in the rest of this logic).
