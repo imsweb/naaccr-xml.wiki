@@ -45,11 +45,12 @@ The project contains a utility class ([NaaccrXmlDictionaryUtils](https://github.
 
 That utility class also contains a method to create a NAACCR ID (used for the "naaccrId" attribute) from a given item name using the following rules:
 
-1. Spaces, dashes, slashes, periods, underscores and ampersand are considered as word separators and replaced by a single space.
+1. Spaces, dashes, slashes, ampersands, periods and underscores are considered as word separators and replaced by a single space.
 2. Anything in parenthesis is removed (along with the parenthesis).
 3. Any non-digit and non-letter character is removed.
 4. The result is split by spaces (called words in the rest of this logic).
 5. Roman numeral words are converted to the corresponding numbers (so I becomes 1, II becomes 2, etc...); this applies only to full words, and only for numbers up to IX (9).
 6. If the two last words were converted roman numerals, a "to" word is inserted between them.
-7. The first word is uncapitalized, the other words are capitalized.
+7. The first word is uncapitalized, the other words are capitalized. All abbreviations are considered words (so EOD becomes Eod).
 8. All the words are concatenated back together.
+9. The resulting ID is manually reviewed to ensure it is no more than 32 characters.
