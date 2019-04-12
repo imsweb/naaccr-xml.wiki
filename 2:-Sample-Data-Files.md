@@ -1,10 +1,30 @@
-The project uses a set of valid and invalid sample files to make sure it implements the NAACCR XML standard properly. 
+## Samples Data Files ##
+
+The following sample files were created using the [SEER Data Generator](https://github.com/imsweb/data-generator):
+
+**NAACCR 18 Incidence**
+- 10 tumors ([naaccr-xml-sample-v180-incidence-10.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v180-incidence-10.gz))
+- 100 tumors ([naaccr-xml-sample-v180-incidence-100.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v180-incidence-100.gz))
+- 1000 tumors ([naaccr-xml-sample-v180-incidence-1000.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v180-incidence-1000.gz))
+
+**NAACCR 18 Abstract**
+- 10 tumors ([naaccr-xml-sample-v180-abstract-10.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v180-abstract-10.gz))
+- 100 tumors ([naaccr-xml-sample-v180-abstract-100.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v180-abstract-100.gz))
+- 1000 tumors ([naaccr-xml-sample-v180-abstract-1000.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v180-abstract-1000.gz))
+
+If you need larger volume of data, you can create synthetic data files yourself using the free [SEER Data Viewer](https://seer.cancer.gov/tools/dataviewer/) software.
+
+If you need more specific data, you are welcome to post something on the [NAACCR XML Forum](https://www.naaccr.org/forums/forum/naaccr-xml-standard/).
+
+## Validity Checking Data Files ##
+
+The Java library uses a set of valid and invalid sample files to make sure it implements the NAACCR XML standard properly. 
 
 That set can be used by other software to make sure they also implement the standard correctly.
 
-[Download the current set of files](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-samples-v160.zip) which uses NAACCR 16.
+[naaccr-xml-samples-v180.zip](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-samples-v180.zip)
 
-The set is a zip file containing a collection of file with a specific prefix:
+The set is a zip file containing a collection of files with a specific prefix:
 - files starting with **valid_** are supposed to be valid according to the latest specifications of the standard.
 - files starting with **invalid_** are supposed to fail validation (some of them have obvious XML syntax errors, others fail the standard requirements like using an undefined NAACCR Item ID).
 
