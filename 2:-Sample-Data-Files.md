@@ -12,7 +12,7 @@ The following sample files were created using the [SEER Data Generator](https://
 - 100 tumors ([naaccr-xml-sample-v180-abstract-100.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v180-abstract-100.gz))
 - 1000 tumors ([naaccr-xml-sample-v180-abstract-1000.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v180-abstract-1000.gz))
 
-If you need larger volume of data, you can create synthetic data files yourself using the free [SEER Data Viewer](https://seer.cancer.gov/tools/dataviewer/) software.
+If you need larger volume of data, you can create synthetic NAACCR XML data files yourself using the free [SEER Data Viewer](https://seer.cancer.gov/tools/dataviewer/) software.
 
 If you need more specific data, you are welcome to post something on the [NAACCR XML Forum](https://www.naaccr.org/forums/forum/naaccr-xml-standard/).
 
