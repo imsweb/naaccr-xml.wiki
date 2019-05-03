@@ -19,11 +19,18 @@ With the macros and JAR file available to the SAS program, a typical call to the
   naaccrversion="180", 
   recordtype="I",
   dataset=fromxml,
-  items="patientIdNumber,primarySite",
-  dictfile="my-dictionary.csv"
+  items="patientIdNumber,primarySite"
 );
 ```
-Note that the only required parameters are the path to the library and the source file. Others have a default.
+Note that the only required parameters are the path to the library and the source file. Others have a default. Here is a description of the available parameters:
+- **libpath**: needs to point to the Java SAS library (path can be relative or absolute)
+- **sourcefile**: needs to point to the XML to import; if path ends with ".gz" it will be processed as a GZIP 
+	    compressed file, otherwise it will be processed as an uncompressed file (path can be relative or absolute)
+- **naaccrversion**: should be "140", "150", "160" or "180" (defaults to "180")
+- **recordtype**: should be "A", "M", "C" or "I" (defaults to "I")
+- **dataset**: should be the name of the dataset into which the data should be loaded (defaults to alldata)
+- **items is an optional CSV list of fields to read (any other fields will be ignored);
+- **dictfile**: is an optional user-defined dictionary in CSV format (see GUI tool to save an XML dictionary to CSV); if your SAS program only deals with standard data items, you don't need to use this parameter, it is only needed if you need to define and used non-standard data items (the old "state requestor items").
 
 Calling the write macro is very similar:
 ```text
@@ -33,11 +40,18 @@ Calling the write macro is very similar:
   targetfile="target.xml.gz",
   naaccrversion="180", 
   recordtype="I",
-  dataset=fromxml,
-  dictfile="my-dictionary.csv"
+  dataset=fromxml
 );
 ```
-Again, the only required parameters are the path to the library and the target file.
+Again, the only required parameters are the path to the library and the target file. Here is a description of the available parameters:
+- **libpath**: needs to point to the Java SAS library (path can be relative or absolute)
+- **targetfile**: needs to point to the XML to export; if path ends with ".gz" it will be processed as a GZIP 
+	  compressed file, otherwise it will be processed as an uncompressed file (path can be relative or absolute)
+- **naaccrversion**: should be "140", "150", "160" or "180" (defaults to "180")
+- **recordtype**: should be "A", "M", "C" or "I" (defaults to "I")
+- **dataset**: should be the name of the dataset from which the data should be taken (defaults to alldata)
+- **items**: is an optional CSV list of fields to read (any other fields will be ignored);
+- **dictfile**: is an optional user-defined dictionary in CSV format (see GUI tool to save an XML dictionary to CSV); if your SAS program only deals with standard data items, you don't need to use this parameter, it is only needed if you need to define and used non-standard data items (the old "state requestor items").
 
 A few things to keep in mind:
 - This solution create a temporary CSV file and let SAS imports that file; it uses the same trick to re-create the data file.
