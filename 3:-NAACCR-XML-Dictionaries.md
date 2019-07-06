@@ -15,7 +15,49 @@ To download one of the following files, click the link, locate the "Raw" button,
 
 NAACCR ID are not supposed to change over time, but there are exceptions (when a name changes too much, or changes the meaning of the data item).
 
-Renamed IDs in version 18:
+Renamed IDs in version 18 (changed to be shortened):
+ - Item #682 went from dateRegionalLymphNodeDissection to dateRegionalLNDissection
+ - Item #683 went from dateRegionalLymphNodeDissectionFlag to dateRegionalLNDissectionFlag
+ - Item #1502 went from phase1RadiationExternalBeamPlanningTech to phase1RadiationExternalBeamTech
+ - Item #1504 went from phase1RadiationPrimaryTreatmentVolume to phase1RadiationPrimaryTxVolume
+ - Item #1505 went from phase1RadiationToDrainingLymphNodes to phase1RadiationToDrainingLN
+ - Item #1512 went from phase2RadiationExternalBeamPlanningTech to phase2RadiationExternalBeamTech
+ - Item #1514 went from phase2RadiationPrimaryTreatmentVolume to phase2RadiationPrimaryTxVolume
+ - Item #1515 went from phase2RadiationToDrainingLymphNodes to phase2RadiationToDrainingLN
+ - Item #1522 went from phase3RadiationExternalBeamPlanningTech to phase3RadiationExternalBeamTech
+ - Item #1524 went from phase3RadiationPrimaryTreatmentVolume to phase3RadiationPrimaryTxVolume
+ - Item #1525 went from phase3RadiationToDrainingLymphNodes to phase3RadiationToDrainingLN
+ - Item #1531 went from radiationTreatmentDiscontinuedEarly to radiationTxDiscontinuedEarly
+ - Item #1532 went from numberOfPhasesOfRadTreatmentToThisVolume to numberPhasesOfRadTxToVolume
+ - Item #3647 went from npcrDerivedAjcc8TnmPostTherapyStgGrp to npcrDerivedAjcc8TnmPostStgGrp
+ - Item #3801 went from chromosome1pLossOfHeterozygosity to chromosome1pLossHeterozygosity
+ - Item #3802 went from chromosome19qLossOfHeterozygosity to chromosome19qLossHeterozygosity
+ - Item #3813 went from bilirubinPretreatmentTotalLabValue to bilirubinPretxTotalLabValue
+ - Item #3814 went from bilirubinPretreatmentUnitOfMeasure to bilirubinPretxUnitOfMeasure
+ - Item #3825 went from creatininePretreatmentUnitOfMeasure to creatininePretxUnitOfMeasure
+ - Item #3826 went from estrogenReceptorPercentPositiveOrRange to estrogenReceptorPercntPosOrRange
+ - Item #3831 went from extranodalExtensionHeadAndNeckClinical to extranodalExtensionHeadNeckClin
+ - Item #1819 went from extranodalExtensionHeadAndNeckPathological to extranodalExtensionHeadNeckPath
+ - Item #3837 went from gestationalTrophoblasticPrognosticScoringIndex to gestationalTrophoblasticPxIndex
+ - Item #3860 went from internationalNormalizedRatioForProthrombinTime to iNRProthrombinTime
+ - Item #3861 went from ipsilateralAdrenalGlandInvolvement to ipsilateralAdrenalGlandInvolve
+ - Item #3871 went from lnAssessmentMethodFemoralInguinal to lnAssessMethodFemoralInguinal
+ - Item #3872 went from lnAssessmentMethodParaAortic to lnAssessMethodParaaortic
+ - Item #3873 went from lnAssessmentMethodPelvic to lnAssessMethodPelvic
+ - Item #3874 went from lnDistantAssessmentMethod to lnDistantAssessMethod
+ - Item #3884 went from lnStatusFemoralInguinalParaAorticPelvic to lnStatusFemorInguinParaaortPelv
+ - Item #3889 went from methylationOfO6MethylguanineMethyltransferase to methylationOfO6MGMT
+ - Item #3904 went from oncotypeDxRecurrenceScoreInvasive to oncotypeDxRecurrenceScoreInvasiv
+ - Item #3914 went from progesteroneReceptorPercentPositiveOrRange to progesteroneRecepPrcntPosOrRange
+ - Item #3915 went from progesteroneReceptorSummary to progesteroneRecepSummary
+ - Item #3916 went from progesteroneReceptorTotalAllredScore to progesteroneRecepTotalAllredScor
+ - Item #3921 went from residualTumorVolumePostCytoreduction to residualTumVolPostCytoreduction
+ - Item #3931 went from serumBeta2MicroglobulinPretreatmentLevel to serumBeta2MicroglobulinPretxLvl
+ - Item #3937 went from visceralAndParietalPleuralInvasion to visceralParietalPleuralInvasion
+ - Item #832 went from dateOfSentinelLymphNodeBiopsy to dateSentinelLymphNodeBiopsy
+ - Item #833 went from dateOfSentinelLymphNodeBiopsyFlag to dateSentinelLymphNodeBiopsyFlag
+
+Renamed IDs from version 17 to version 18:
  - Item #772 went from seerPrimaryTumor to eodPrimaryTumor
  - Item #774 went from seerRegionalNodes to eodRegionalNodes
  - Item #776 went from seerMets to eodMets
