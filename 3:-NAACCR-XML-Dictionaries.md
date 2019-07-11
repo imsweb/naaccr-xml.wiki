@@ -55,7 +55,6 @@ Renamed IDs in version 18 (changed to be shortened):
  - Item #3931 went from serumBeta2MicroglobulinPretreatmentLevel to serumBeta2MicroglobulinPretxLvl
  - Item #3937 went from visceralAndParietalPleuralInvasion to visceralParietalPleuralInvasion
  - Item #832 went from dateOfSentinelLymphNodeBiopsy to dateSentinelLymphNodeBiopsy
- - Item #833 went from dateOfSentinelLymphNodeBiopsyFlag to dateSentinelLymphNodeBiopsyFlag
 
 Renamed IDs from version 17 to version 18:
  - Item #772 went from seerPrimaryTumor to eodPrimaryTumor
