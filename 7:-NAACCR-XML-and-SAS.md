@@ -8,7 +8,7 @@ The recommended way to handle NAACCR XML in SAS is to call a Java Archive (JAR) 
 
 The macros and sample programs can be found in [this GitHub project](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/java).
 
-You will need to download the NAACCR XML SAS JAR file and reference it in your SAS program. The JAR file can be found on the [release page of this GitHub project](https://github.com/imsweb/naaccr-xml/releases); it has a "-sas" suffix in its name. For convenience, the two macros are also available on that release page.
+You will need to download the NAACCR XML SAS JAR file and macros and reference them in your SAS program. Those resources are included in the zipped distribution found on the [release page of this GitHub project](https://github.com/imsweb/naaccr-xml/releases). After unzipping the file, you will find them in the "sas" folder of the installation.
 
 With the macros and JAR file available to the SAS program, a typical call to the read macro will look like this:
 ```text
@@ -29,8 +29,8 @@ Note that the only required parameters are the path to the library and the sourc
 - **naaccrversion**: should be "140", "150", "160" or "180" (defaults to "180")
 - **recordtype**: should be "A", "M", "C" or "I" (defaults to "I")
 - **dataset**: should be the name of the dataset into which the data should be loaded (defaults to alldata)
-- **items is an optional CSV list of fields to read (any other fields will be ignored);
-- **dictfile**: is an optional user-defined dictionary in CSV format (see GUI tool to save an XML dictionary to CSV); if your SAS program only deals with standard data items, you don't need to use this parameter, it is only needed if you need to define and used non-standard data items (the old "state requestor items").
+- **items** is an optional CSV list of fields to read (any other fields will be ignored);
+- **dictfile**: is an optional user-defined dictionary in CSV format (see GUI tool to save an XML dictionary to CSV); if your SAS program only deals with standard data items, you don't need to use this parameter, it is only needed if you need to define and use non-standard data items (the old "state requestor items").
 
 Calling the write macro is very similar:
 ```text
@@ -50,14 +50,14 @@ Again, the only required parameters are the path to the library and the target f
 - **naaccrversion**: should be "140", "150", "160" or "180" (defaults to "180")
 - **recordtype**: should be "A", "M", "C" or "I" (defaults to "I")
 - **dataset**: should be the name of the dataset from which the data should be taken (defaults to alldata)
-- **items**: is an optional CSV list of fields to read (any other fields will be ignored);
-- **dictfile**: is an optional user-defined dictionary in CSV format (see GUI tool to save an XML dictionary to CSV); if your SAS program only deals with standard data items, you don't need to use this parameter, it is only needed if you need to define and used non-standard data items (the old "state requestor items").
+- **items**: is an optional CSV list of fields to write (any other fields will be ignored);
+- **dictfile**: is an optional user-defined dictionary in CSV format (see GUI tool to save an XML dictionary to CSV); if your SAS program only deals with standard data items, you don't need to use this parameter, it is only needed if you need to define and use non-standard data items (the old "state requestor items").
 
 A few things to keep in mind:
-- This solution create a temporary CSV file and let SAS imports that file; it uses the same trick to re-create the data file.
+- This solution creates a temporary CSV file and lets SAS import that file; it uses the same trick to re-create the data file.
 - The current solution supports a single user-defined dictionary; the file must be in the CSV format. The Standalone GUI (also available on the release page) has a menu item to save a given XML dictionary as a CSV file with the format that is expected by the macros.
-- New lines are translated are translated into the "::" characters and back into new lines when the file is re-created; that means new lines can't be used in analysis within SAS.
-- SAS imposes a restriction of 32 characters for its variable names but several NAACCR IDs are longer than that. This solution truncates any ID that is longer than 32 characters; it uses the first 30 characters followed by the "_X" suffix where X is a sequence (starting at 0) to deal with cases where the first 30 characters are not unique. The SAS log file will contain a list of the IDs that were truncated during the reading process.
+- New lines are translated into the "::" characters and back into new lines when the file is re-created; that means new lines can't be used in analysis within SAS.
+- SAS imposes a restriction of 32 characters for its variable names; the NAACCR XML standard used to have some data items with an NAACCR XML ID longer than 32 characters, but those have been truncated and a 32-character limit is now imposed on all data item names.
 
 Other solutions were considered; they worked well on small files but didn't handle large ones very well. Those solutions are explained in the next sections.
 
@@ -71,7 +71,7 @@ Using those keys, the SAS program can merge the three levels into one big data s
 
 Unfortunately, that method gets slow for large data files.
 
-One way to make it faster is to limit the number of variables that the XML Mapper needs to process. That requires a new XML Mapper file defining only a subset of the variables. The [NAACCR XML Utility tool](https://github.com/imsweb/naaccr-xml/wiki/1:-NAACCR-XML-Utility-Tool) has a feature to create those minimal definition files using a GUI where the user can select the variables from a list.
+One way to make it faster is to limit the number of variables that the XML Mapper needs to process. That requires a new XML Mapper file defining only a subset of the variables, and so this is really not convenient.
 
 ## Writing NAACCR XML using a tagset
 
