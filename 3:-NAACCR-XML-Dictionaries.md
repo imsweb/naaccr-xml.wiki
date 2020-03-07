@@ -23,17 +23,35 @@ The standard defines two types of dictionaries:
 - **Base dictionaries** defining all the standard items and maintained by the NAACCR organization
 - **User dictionaries** defining state or registry-specific items and maintain by the corresponding organizations
 
-In addition to the base dictionaries, NAACCR also provides default user dictionaries. Those define the items that can be re-defined by other organizations (like the state requestor item, or the NPCR item) as one block of text. Without those, the translation from fixed-column to XML would lose the information contained the state requestor or NPCR items since those items are not defined in the base dictionaries.
+In addition to the base dictionaries, NAACCR also provides default user dictionaries. Those define the items that can be re-defined by other organizations (like the state requestor item, or the NPCR item) as one block of text. Without those, the translation from fixed-column to XML would lose the information contained in the state requestor or NPCR items since those items are not defined in the base dictionaries. In other words, the "default" user-defined dictionaries are an artifact that was needed to ensure a smooth transition from fixed-column to XML. One the fixed-column standard is retired, those default user-defined dictionaries won't be needed anymore.
 
-## Dictionaries distributed with the library
-The library is distributed with two files for each NAACCR version it supports:
-- the base dictionary
-- the default user dictionary
-
-All those files can be found in the [resources folder](https://github.com/imsweb/naaccr-xml/tree/master/src/main/resources) of the project.
+Note that there is no syntax differences between a base dictionary and a user-defined one, but they do use a different validation logic.
 
 ## Creating your own user dictionary
-There is currently no tool to create user dictionaries, so you will need to create it by hand. This project contains many samples of user dictionaries in its [test folder](https://github.com/imsweb/naaccr-xml/tree/master/src/test/resources/data).
+Several tools can be used to create your own user-defined dictionary:
+- The [XML Utility Tool](https://github.com/imsweb/naaccr-xml/wiki/1:-NAACCR-XML-Utility-Tool) is a simple standalone software maintained with this library.
+- [File*Pro](https://seer.cancer.gov/tools/filepro/) is a more complex software provided by SEER.
+
+If you are responsible for a software that can create a user-defined dictionary, and you would like it to be referenced here, add an issue to the [project issue tracker](https://github.com/imsweb/naaccr-xml/issues).
+
+There are a few things to consider when creating a new dictionary.
+
+First, a new URI needs to be crated. The URI is used to uniquely identify the dictionary, but there is no central organization to ensure that every existing dictionary URI is unique. And so in theory it's possible that multiple organizations would chose the same URI. To avoid that, a URI should be reasonably unique. Here are a few example (note that URI looks like internet addresses, but they usually aren't).
+- `https://my-dictionary.xml`: simple, but not unique at all; not a great choice.
+- `https://www.myorgnanization.com/my-dictionary.xml`: much better, the organization makes the URI much more unique.
+- `https://www.myorgnanization.com/my-dictionary-180.xml`: adding the NAACCR version allows the organization to maintain one dictionary per version; that doesn't really makes the URI more unique outside the organization but it helps handling multiple dictionaries within the organization.
+- `https://www.myorgnanization.com/my-dictionary-2020001.xml`: adding a timestamps is the ultimate way to make the URI unique; this can be useful for software creating dictionaries on-the-fly based on user input.
+
+The second thing to consider is how to create the NAACCR XML ID for each data item that needs to appear in the user-defined dictionary. Consider the following when creating your IDs:
+1. How close is the ID from the data item name? IDs need to be close enough from the name so that there is no ambiguity that a given ID goes with a given name. Note that a standard algorithm can be applied to a name to derive the corresponding ID; that algorithm is described in the next section.
+2. How unique is the ID? If an ID is not unique enough, there is a risk that a data file would reference two user-defined dictionaries containing the same ID, which would be a conflict.
+3. Who owns the data item? It is considered good practice to add a prefix representing the owning organization to the ID of the data items owned by that organization. That limits the possible conflicts and it makes the ownership obvious. And so for example, instead of the ID `tobaccoHistory`, consider using `myOrganizationTobaccoHistory`.
+
+Another thing to consider is how to chose the NAACCR number for each item contained in the user-defined dictionary. Numbers must also be unique among all the user-defined dictionaries contained in a given data file. There is no real guidelines on what range of numbers to use.
+
+The name and length of the new data items must be provided (there is no default for those).
+
+In general, the default value for type, padding and trimming is appropriate.
 
 ## Naming convention for new data items
 The project contains a utility class ([NaaccrXmlDictionaryUtils](https://github.com/imsweb/naaccr-xml/blob/master/src/main/java/com/imsweb/naaccrxml/NaaccrXmlDictionaryUtils.java))
