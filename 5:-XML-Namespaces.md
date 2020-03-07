@@ -1,4 +1,6 @@
-The NAACCR XML standard defines a set of tags and attributes that fall under the following namespace:
+Namespaces are a way to avoid tag conflicts in XML data files that support more than one source for their tags.
+
+The NAACCR XML standard defines a set of tags (NaaccrData, Patient, Tumor) and attributes that fall under the following namespace:
 ```
 http://naaccr.org/naaccrxml
 ```
