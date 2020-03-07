@@ -3,7 +3,7 @@ The NAACCR XML standard allows block of non-standard XML (called extensions) in 
 - Patient extension (one per patient)
 - Tumor extension (one per tumor)
 
-For more information about extensions, see the implementation guide.
+For more information about extensions, see the [NAACCR XML implementation guide](https://www.naaccr.org/xml-data-exchange-standard/).
 
 Since extensions are an advanced feature of the standard, it might not be obvious how to use them with this library.
 
