@@ -41,7 +41,7 @@ Note that the only required parameters are the path to the library and the sourc
         use spaces to separate multiple paths
 
 Once the "fromxml" data set has been created, it can be used as any other data set:
-``text
+```text
 proc freq data=fromxml;
     tables primarySite;
 run;
