@@ -14,8 +14,8 @@ With the macros and JAR file available to the SAS program, a typical call to the
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
-  libpath="naaccr-xml-4.11-sas.jar",
-  sourcefile="source.xml.gz",
+  libpath="naaccr-xml-6.7-sas.jar",
+  sourcefile="source.xml",
   naaccrversion="180", 
   recordtype="I",
   dataset=fromxml,
@@ -24,13 +24,28 @@ With the macros and JAR file available to the SAS program, a typical call to the
 ```
 Note that the only required parameters are the path to the library and the source file. Others have a default. Here is a description of the available parameters:
 - **libpath**: needs to point to the Java SAS library (path can be relative or absolute)
-- **sourcefile**: needs to point to the XML to import; if path ends with ".gz" it will be processed as a GZIP 
-	    compressed file, otherwise it will be processed as an uncompressed file (path can be relative or absolute)
-- **naaccrversion**: should be "140", "150", "160" or "180" (defaults to "180")
-- **recordtype**: should be "A", "M", "C" or "I" (defaults to "I")
+- **sourcefile**: needs to point to the XML to import (path can be relative or absolute);
+   - if the path ends with ".gz" it will be processed as a GZIP compressed file
+   - if it ends with ".zip", every file inside the zip file will be processed (into the same SAS data set)
+   - otherwise it will be processed as an uncompressed file
+- **naaccrversion**: should be "140", "150", "160" or "180" (defaults to "180"); make sure to provide the proper version or some items might be dropped during the reading process
+- **recordtype**: should be "A", "M", "C" or "I" (defaults to "I"); make sure to provide the proper type or some items might be dropped during the reading process
 - **dataset**: should be the name of the dataset into which the data should be loaded (defaults to alldata)
-- **items** is an optional CSV list of fields to read (any other fields will be ignored);
-- **dictfile**: is an optional user-defined dictionary in CSV format (see GUI tool to save an XML dictionary to CSV); if your SAS program only deals with standard data items, you don't need to use this parameter, it is only needed if you need to define and use non-standard data items (the old "state requestor items").
+- **items** is an optional CSV list of fields to read (any other fields will be ignored); if not provided, 
+        the data set will contain all standard items plus any non-standard items provided via the extra dictionary; 
+        be aware that creating a data set containing all items will be MUCH slower than creating one for just a few items, 
+        and so if you only need a handful of items to do your analysis, it is strongly recommended to provide those items 
+        (you can check the official NAACCR documentation to find the NAACCR XML IDs to use in that list)
+- **dictfile**: the path to an optional user-defined dictionary in CSV format (the NAACCR XML Tool that
+        is distributed with the macros has an option to load an XML dictionary and save it as CSV);
+        use spaces to separate multiple paths
+
+Once the "fromxml" data set has been created, it can be used as any other data set:
+``text
+proc freq data=fromxml;
+    tables primarySite;
+run;
+```
 
 Calling the write macro is very similar:
 ```text
@@ -45,17 +60,25 @@ Calling the write macro is very similar:
 ```
 Again, the only required parameters are the path to the library and the target file. Here is a description of the available parameters:
 - **libpath**: needs to point to the Java SAS library (path can be relative or absolute)
-- **targetfile**: needs to point to the XML to export; if path ends with ".gz" it will be processed as a GZIP 
-	  compressed file, otherwise it will be processed as an uncompressed file (path can be relative or absolute)
-- **naaccrversion**: should be "140", "150", "160" or "180" (defaults to "180")
-- **recordtype**: should be "A", "M", "C" or "I" (defaults to "I")
+- **targetfile**: needs to point to the XML to export (path can be relative or absolute)
+   - if the path ends with ".gz" it will be processed as a GZIP compressed file
+   - otherwise it will be processed as an uncompressed file
+- **naaccrversion**: should be "140", "150", "160" or "180" (defaults to "180"); make sure to provide the proper
+         version or some items might be dropped during the writing process
+- **recordtype**: should be "A", "M", "C" or "I" (defaults to "I"); make sure to provide the proper
+         type some items might be dropped during the writing process
 - **dataset**: should be the name of the dataset from which the data should be taken (defaults to alldata)
 - **items**: is an optional CSV list of fields to write (any other fields will be ignored);
-- **dictfile**: is an optional user-defined dictionary in CSV format (see GUI tool to save an XML dictionary to CSV); if your SAS program only deals with standard data items, you don't need to use this parameter, it is only needed if you need to define and use non-standard data items (the old "state requestor items").
+- **dictfile**: the path to an optional user-defined dictionary in CSV format (the NAACCR XML Tool that
+        is distributed with the macros has an option to load an XML dictionary and save it as CSV);
+- **dictUri**: an optional user-defined dictionary URI to reference in the created XML file (if a CSV dictionary
+        is provided, then this one should be provided as well); the URI can be found as a root attribute of the
+        XML dictionary (it usually looks like an internet address, but it's rarely a legit address);
+        use spaces to separate multiple URIs
 
 A few things to keep in mind:
 - This solution creates a temporary CSV file and lets SAS import that file; it uses the same trick to re-create the data file.
-- The current solution supports a single user-defined dictionary; the file must be in the CSV format. The Standalone GUI (also available on the release page) has a menu item to save a given XML dictionary as a CSV file with the format that is expected by the macros.
+- The current solution supports one or multiple user-defined dictionaries (separated by a space); the files must be in the CSV format. The Standalone GUI (also available on the release page) has a menu item to load a given XML dictionary file and to it as a CSV file with the format that is expected by the macros.
 - New lines are translated into the "::" characters and back into new lines when the file is re-created; that means new lines can't be used in analysis within SAS.
 - SAS imposes a restriction of 32 characters for its variable names; the NAACCR XML standard used to have some data items with an NAACCR XML ID longer than 32 characters, but those have been truncated and a 32-character limit is now imposed on all data item names.
 
