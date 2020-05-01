@@ -1,6 +1,6 @@
 ## Quick download
 
-To download one of the following files, click the link, locate the "Raw" button, right-click the button and select "Save link as..." (the option might have a slightly different name in different browsers).
+To download one of the following files, click the link, locate the "Raw" button, right-click the button and select "Save link as..." (the option might have a different name depending on your web browser).
 
 - Version 18 [ [Base](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/naaccr-dictionary-180.xml) | 
 [User](https://github.com/imsweb/naaccr-xml/blob/master/src/main/resources/user-defined-naaccr-dictionary-180.xml) | [Combined as CSV](https://github.com/imsweb/naaccr-xml/blob/master/docs/naaccr-xml-items-180.csv) ]
@@ -13,15 +13,15 @@ To download one of the following files, click the link, locate the "Raw" button,
 
 ## Renamed NAACCR ID
 
-NAACCR ID are not supposed to change over time, but there are exceptions (when a name changes too much, or changes the meaning of the data item).
+NAACCR IDs should not change over time, except in very rare circumstances such as when the NAACCR item name or its semantic meaning changes too much after it has been defined.
 
-- Renamed IDs in version 18 (changed to be shortened): [renamed-items-naaccr18.csv](https://github.com/imsweb/naaccr-xml/blob/master/docs/id-changes/renamed-items-naaccr18.csv)
+- Renamed IDs in version 18, which were renamed to conform to the shorter naming requirement of the NAACCR XML specification: [renamed-items-naaccr18.csv](https://github.com/imsweb/naaccr-xml/blob/master/docs/id-changes/renamed-items-naaccr18.csv)
 - Renamed IDs from version 17 to version 18: [renamed-items-naaccr17-to-18.csv](https://github.com/imsweb/naaccr-xml/blob/master/docs/id-changes/renamed-items-naaccr17-to-18.csv)
 
 ## Understanding the different dictionaries
-The standard defines two types of dictionaries:
-- **Base dictionaries** defining all the standard items and maintained by the NAACCR organization
-- **User dictionaries** defining state or registry-specific items and maintain by the corresponding organizations
+The NAACCR XML standard defines two types of dictionaries:
+- **Base dictionaries** defining all the standard items maintained by the NAACCR organization
+- **User dictionaries** defining state-specific, registry-specific, or use-case specific items maintained by the organizations that define them
 
 In addition to the base dictionaries, NAACCR also provides default user dictionaries. Those define the items that can be re-defined by other organizations (like the state requestor item, or the NPCR item) as one block of text. Without those, the translation from fixed-column to XML would lose the information contained in the state requestor or NPCR items since those items are not defined in the base dictionaries. In other words, the "default" user-defined dictionaries are an artifact that was needed to ensure a smooth transition from fixed-column to XML. One the fixed-column standard is retired, those default user-defined dictionaries won't be needed anymore.
 
