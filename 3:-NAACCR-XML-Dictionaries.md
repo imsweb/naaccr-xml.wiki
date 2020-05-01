@@ -31,6 +31,7 @@ Note that there is no syntax differences between a base dictionary and a user-de
 Several tools can be used to create your own user-defined dictionary:
 - The [XML Utility Tool](https://github.com/imsweb/naaccr-xml/wiki/1:-NAACCR-XML-Utility-Tool) is a simple standalone software maintained with this library.
 - [File*Pro](https://seer.cancer.gov/tools/filepro/) is a more complex software provided by SEER.
+- [XMLExchange Plus](https://www.cdc.gov/cancer/npcr/tools/registryplus/xml-exchange-plus.htm) is another more complex software provided by NPCR.
 
 If you are responsible for a software that can create a user-defined dictionary, and you would like it to be referenced here, add an issue to the [project issue tracker](https://github.com/imsweb/naaccr-xml/issues).
 
