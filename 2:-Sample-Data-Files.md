@@ -1,6 +1,6 @@
 ## Samples Data Files ##
 
-The following sample files can be used to test your software.
+The following sample files can be used to test your software (they don't contain values for all data items; the files were created using a synthetic data generator library, see its [project home page](https://github.com/imsweb/data-generator) for list of data items currently supported):
 
 **NAACCR 21 Incidence**
 - 10 tumors ([naaccr-xml-sample-v210-incidence-10.xml.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v210-incidence-10.xml.gz))
