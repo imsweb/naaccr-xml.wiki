@@ -80,7 +80,7 @@ Here is an example writing a user-defined dictionary:
 %include "write_naaccr_xml_macro.sas";
 %writeNaaccrXml(
   libpath="naaccr-xml-7.3-sas.jar",
-  targetfile="recreated-from-sas.xml.gz",
+  targetfile="target.xml.gz",
   naaccrversion="180", 
   recordtype="I",
   dataset=fromxml,
