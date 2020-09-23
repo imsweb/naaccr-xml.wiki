@@ -6,13 +6,11 @@ Feel free to checkout this [NAACCR 2018 oral presentation](https://github.com/im
 
 The recommended way to handle NAACCR XML in SAS is to call a Java Archive (JAR) from the SAS program and let it do the work. Two macros were created (readNaaccrXml and writeNaaccrXml) to hide the complexity of interacting with Java code.
 
-The macros can be found in this GitHub project: https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/macro
-
-Small SAS programs using those macros are also available (they are very similar to the examples listed on this page): https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/example
-
 You will need to download the NAACCR XML SAS JAR file and macros and reference them in your SAS program. Those resources are included in the zipped distribution found on the [release page of this GitHub project](https://github.com/imsweb/naaccr-xml/releases). After unzipping the file, you will find them in the "sas" folder of the installation.
 
-With the macros and JAR file available to the SAS program, a typical call to the read macro will look like this:
+You can also find the in [this GitHub project](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/macro), as well as some [example programs](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/example) (they are very similar to the examples listed on this page).
+
+With the macros and JAR file available to the SAS program, a typical call to the read macro will look like this (the version of the JAR file might need to be updated):
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
