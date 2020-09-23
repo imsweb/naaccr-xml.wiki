@@ -14,7 +14,7 @@ With the macros and JAR file available to the SAS program, a typical call to the
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
-  libpath="naaccr-xml-6.7-sas.jar",
+  libpath="naaccr-xml-7.3-sas.jar",
   sourcefile="source.xml",
   naaccrversion="180", 
   recordtype="I",
@@ -22,7 +22,23 @@ With the macros and JAR file available to the SAS program, a typical call to the
   items="patientIdNumber,primarySite"
 );
 ```
-Note that the only required parameters are the path to the library and the source file. Others have a default. Here is a description of the available parameters:
+Note that the only required parameters are the path to the library and the source file. Others have a default. 
+
+Here is another example that references a user-defined dictionary:
+
+```text
+%include "read_naaccr_xml_macro.sas";
+%readNaaccrXml(
+  libpath="naaccr-xml-7.3-sas.jar",
+  sourcefile="source.xml",
+  naaccrversion="180", 
+  recordtype="I",
+  dataset=fromxml,
+  items="patientIdNumber,primarySite,myVariable",
+  dictfile="my-dictionary.csv"
+);
+```
+Here is a description of the available parameters:
 - **libpath**: needs to point to the Java SAS library (path can be relative or absolute)
 - **sourcefile**: needs to point to the XML to import (path can be relative or absolute);
    - if the path ends with ".gz" it will be processed as a GZIP compressed file
@@ -37,8 +53,8 @@ Note that the only required parameters are the path to the library and the sourc
         and so if you only need a handful of items to do your analysis, it is strongly recommended to provide those items 
         (you can check the official NAACCR documentation to find the NAACCR XML IDs to use in that list)
 - **dictfile**: the path to an optional user-defined dictionary in CSV format (the NAACCR XML Tool that
-        is distributed with the macros has an option to load an XML dictionary and save it as CSV);
-        use spaces to separate multiple paths
+        is distributed with the macros has an option to load an XML dictionary and save it as CSV, 
+        File*Pro can also generate those file); use spaces to separate multiple paths
 
 Once the "fromxml" data set has been created, it can be used as any other data set:
 ```text
@@ -51,14 +67,29 @@ Calling the write macro is very similar:
 ```text
 %include "write_naaccr_xml_macro.sas";
 %writeNaaccrXml(
-  libpath="naaccr-xml-4.11-sas.jar",
+  libpath="naaccr-xml-7.3-sas.jar",
   targetfile="target.xml.gz",
   naaccrversion="180", 
   recordtype="I",
   dataset=fromxml
 );
 ```
-Again, the only required parameters are the path to the library and the target file. Here is a description of the available parameters:
+Here is an example writing a user-defined dictionary:
+
+```text
+%include "write_naaccr_xml_macro.sas";
+%writeNaaccrXml(
+  libpath="naaccr-xml-7.3-sas.jar",
+  targetfile="recreated-from-sas.xml.gz",
+  naaccrversion="180", 
+  recordtype="I",
+  dataset=fromxml,
+  dictfile="my-dictionary.csv",
+  dicturi="https://my.organization.org/my-dictionary.xml"
+);
+```
+
+The only required parameters are the path to the library and the target file. Here is a description of the available parameters:
 - **libpath**: needs to point to the Java SAS library (path can be relative or absolute)
 - **targetfile**: needs to point to the XML to export (path can be relative or absolute)
    - if the path ends with ".gz" it will be processed as a GZIP compressed file
@@ -70,15 +101,16 @@ Again, the only required parameters are the path to the library and the target f
 - **dataset**: should be the name of the dataset from which the data should be taken (defaults to alldata)
 - **items**: is an optional CSV list of fields to write (any other fields will be ignored);
 - **dictfile**: the path to an optional user-defined dictionary in CSV format (the NAACCR XML Tool that
-        is distributed with the macros has an option to load an XML dictionary and save it as CSV);
-- **dictUri**: an optional user-defined dictionary URI to reference in the created XML file (if a CSV dictionary
+        is distributed with the macros has an option to load an XML dictionary and save it as CSV, 
+        File*Pro can also generate those file); use spaces to separate multiple paths
+- **dicturi**: an optional user-defined dictionary URI to reference in the created XML file (if a CSV dictionary
         is provided, then this one should be provided as well); the URI can be found as a root attribute of the
         XML dictionary (it usually looks like an internet address, but it's rarely a legit address);
         use spaces to separate multiple URIs
 
 A few things to keep in mind:
 - This solution creates a temporary CSV file and lets SAS import that file; it uses the same trick to re-create the data file.
-- The current solution supports one or multiple user-defined dictionaries (separated by a space); the files must be in the CSV format. The Standalone GUI (also available on the release page) has a menu item to load a given XML dictionary file and to it as a CSV file with the format that is expected by the macros.
+- The current solution supports one or multiple user-defined dictionaries (separated by a space); the files must be in the CSV format. The Standalone GUI (also available on the release page) has a menu item to load a given XML dictionary file and to it as a CSV file with the format that is expected by the macros. File*Pro is another software that can create those CSV files for a given dictionary.
 - New lines are translated into the "::" characters and back into new lines when the file is re-created; that means new lines can't be used in analysis within SAS.
 - SAS imposes a restriction of 32 characters for its variable names; the NAACCR XML standard used to have some data items with an NAACCR XML ID longer than 32 characters, but those have been truncated and a 32-character limit is now imposed on all data item names.
 
@@ -86,7 +118,7 @@ Other solutions were considered; they worked well on small files but didn't hand
 
 ## Reading NAACCR XML using an XML Mapper
 
-Resources: [https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/read/xmlmapper](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/read/xmlmapper)
+Resources: [https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/read/xmlmapper](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/archive/read/xmlmapper)
 
 The XML Mapper is the standard way to read XML in SAS. It requires a definition file (an XML file itself) that maps the tags to tables, variables and observations. To be ale to flatten the three NAACCR XML levels (NaaccrData, Patient and Tumor), the definition files also define counters that are incremented when one of the main NAACCR XML tags is read. The counters are called keys; the NaaccrDataKey is the same for all observations in the file; the PatientKey is unique per Patient in the file (so several observations can have the same PatientKey if the Tumor is for the same Patient); the TumorKey is unique per Tumor and therefore per observation.
 
@@ -98,7 +130,7 @@ One way to make it faster is to limit the number of variables that the XML Mappe
 
 ## Writing NAACCR XML using a tagset
 
-Resources: [https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/write/tagset](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/write/tagset)
+Resources: [https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/write/tagset](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/archive/write/tagset)
 
 Tagsets are a simple way to format a given data set into various formats. Using a customized NAACCR XML tagset, a given data set can be written as valid NAACCR XML. For that solution to work, the data set must contain all the NAACCR variables, including the special keys. One way to achieve that is to use an XML Mapper to read the data, apply the required computations and/or recoding, and finally use the tagset to re-write the data. The mapping definition file will need to contain all the variables (for the requested record type) for this to work properly.
 
