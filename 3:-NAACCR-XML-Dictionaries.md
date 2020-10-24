@@ -17,8 +17,9 @@ To download one of the following files, click the link, locate the "Raw" button,
 
 NAACCR IDs should not change over time, except in very rare circumstances such as when the NAACCR item name or its semantic meaning changes too much after it has been defined.
 
-- Renamed IDs in version 18, which were renamed to conform to the shorter naming requirement of the NAACCR XML specification: [renamed-items-naaccr18.csv](https://github.com/imsweb/naaccr-xml/blob/master/docs/id-changes/renamed-items-naaccr18.csv)
-- Renamed IDs from version 17 to version 18: [renamed-items-naaccr17-to-18.csv](https://github.com/imsweb/naaccr-xml/blob/master/docs/id-changes/renamed-items-naaccr17-to-18.csv)
+- Two items were switched from the Patient level to the Tumor level in the N18 and N21 base dictionaries: dateOfLastCancerStatus and dateOfLastCancerStatusFlag (this is not technically the same as changing an ID, but it will cause the same type of headaches).
+- Many IDs were changed in the N18 base dictionary to conform to the shorter naming requirement of the 1.4 NAACCR XML specification: [renamed-items-naaccr18.csv](https://github.com/imsweb/naaccr-xml/blob/master/docs/id-changes/renamed-items-naaccr18.csv)
+- A few IDs were changed going from N17 to N18 to conform to better align with their new name: [renamed-items-naaccr17-to-18.csv](https://github.com/imsweb/naaccr-xml/blob/master/docs/id-changes/renamed-items-naaccr17-to-18.csv)
 
 ## Understanding the different dictionaries
 The NAACCR XML standard defines two types of dictionaries:
