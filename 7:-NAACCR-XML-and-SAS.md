@@ -44,7 +44,8 @@ Here is a description of the available parameters:
    - if the path ends with ".gz" it will be processed as a GZIP compressed file
    - if it ends with ".zip", every file inside the zip file will be processed (into the same SAS data set)
    - otherwise it will be processed as an uncompressed file
-- **naaccrversion**: should be "140", "150", "160" or "180" (defaults to "180"); make sure to provide the proper version or some items might be dropped during the reading process
+- **naaccrversion** should be "140", "150", "160", "180" or "210" (required, no default);
+	make sure to provide the proper version or some items might be dropped during the reading process
 - **recordtype**: should be "A", "M", "C" or "I" (defaults to "I"); make sure to provide the proper type or some items might be dropped during the reading process
 - **dataset**: should be the name of the dataset into which the data should be loaded (defaults to alldata)
 - **items** is an optional CSV list of fields to read (any other fields will be ignored); if not provided, 
@@ -94,8 +95,8 @@ The only required parameters are the path to the library and the target file. He
 - **targetfile**: needs to point to the XML to export (path can be relative or absolute)
    - if the path ends with ".gz" it will be processed as a GZIP compressed file
    - otherwise it will be processed as an uncompressed file
-- **naaccrversion**: should be "140", "150", "160" or "180" (defaults to "180"); make sure to provide the proper
-         version or some items might be dropped during the writing process
+- **naaccrversion**: should be "140", "150", "160", "180" or "210" (required, not default);
+	 make sure to provide the proper version or some items might be dropped during the writing process
 - **recordtype**: should be "A", "M", "C" or "I" (defaults to "I"); make sure to provide the proper
          type some items might be dropped during the writing process
 - **dataset**: should be the name of the dataset from which the data should be taken (defaults to alldata)
