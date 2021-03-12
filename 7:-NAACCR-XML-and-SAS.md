@@ -14,9 +14,9 @@ With the macros and JAR file available to the SAS program, a typical call to the
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
-  libpath="naaccr-xml-7.3-sas.jar",
-  sourcefile="source.xml",
-  naaccrversion="180", 
+  libpath="naaccr-xml-7.9-sas.jar",
+  sourcefile="synthetic-data_naaccr-210-incidence_10-tumors.xml",
+  naaccrversion="210",
   recordtype="I",
   dataset=fromxml,
   items="patientIdNumber,primarySite"
@@ -29,9 +29,9 @@ Here is another example that references a user-defined dictionary:
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
-  libpath="naaccr-xml-7.3-sas.jar",
-  sourcefile="source.xml",
-  naaccrversion="180", 
+  libpath="naaccr-xml-7.9-sas.jar",
+  sourcefile="synthetic-data_naaccr-210-incidence_10-tumors_non-standard.xml",
+  naaccrversion="210",
   recordtype="I",
   dataset=fromxml,
   items="patientIdNumber,primarySite,myVariable",
@@ -44,9 +44,11 @@ Here is a description of the available parameters:
    - if the path ends with ".gz" it will be processed as a GZIP compressed file
    - if it ends with ".zip", every file inside the zip file will be processed (into the same SAS data set)
    - otherwise it will be processed as an uncompressed file
-- **naaccrversion** should be "140", "150", "160", "180" or "210" (required, no default);
-	make sure to provide the proper version or some items might be dropped during the reading process
-- **recordtype**: should be "A", "M", "C" or "I" (defaults to "I"); make sure to provide the proper type or some items might be dropped during the reading process
+- **naaccrversion** should be one of the supported NAACCR versions provided as three digits:
+        "140", "150", "160", etc... (this parameter is required, no default);
+        make sure to provide the proper version or some items might be dropped during the reading process
+- **recordtype**: should be "A", "M", "C" or "I" (required, no default); 
+        make sure to provide the proper type or some items might be dropped during the reading process
 - **dataset**: should be the name of the dataset into which the data should be loaded (defaults to alldata)
 - **items** is an optional CSV list of fields to read (any other fields will be ignored); if not provided, 
         the data set will contain all standard items plus any non-standard items provided via the extra dictionary; 
@@ -68,22 +70,23 @@ Calling the write macro is very similar:
 ```text
 %include "write_naaccr_xml_macro.sas";
 %writeNaaccrXml(
-  libpath="naaccr-xml-7.3-sas.jar",
-  targetfile="target.xml.gz",
-  naaccrversion="180", 
+  libpath="naaccr-xml-7.9-sas.jar",
+  targetfile="recreated-from-sas.xml",
+  naaccrversion="210",
   recordtype="I",
   dataset=fromxml
 );
 ```
-Here is an example writing a user-defined dictionary:
+Here is an example writing a user-defined dictionary (and writing the NAACCR numbers):
 
 ```text
 %include "write_naaccr_xml_macro.sas";
 %writeNaaccrXml(
-  libpath="naaccr-xml-7.3-sas.jar",
-  targetfile="target.xml.gz",
-  naaccrversion="180", 
+  libpath="naaccr-xml-7.9-sas.jar",
+  targetfile="recreated-from-sas.xml.gz",
+  naaccrversion="210",
   recordtype="I",
+  writenum="yes",
   dataset=fromxml,
   dictfile="my-dictionary.csv",
   dicturi="https://my.organization.org/my-dictionary.xml"
@@ -95,10 +98,11 @@ The only required parameters are the path to the library and the target file. He
 - **targetfile**: needs to point to the XML to export (path can be relative or absolute)
    - if the path ends with ".gz" it will be processed as a GZIP compressed file
    - otherwise it will be processed as an uncompressed file
-- **naaccrversion**: should be "140", "150", "160", "180" or "210" (required, not default);
-	 make sure to provide the proper version or some items might be dropped during the writing process
-- **recordtype**: should be "A", "M", "C" or "I" (defaults to "I"); make sure to provide the proper
-         type some items might be dropped during the writing process
+- **naaccrversion** should be one of the supported NAACCR versions provided as three digits:
+        "140", "150", "160", etc... (this parameter is required, no default);
+        make sure to provide the proper version or some items might be dropped during the reading process
+- **recordtype**: should be "A", "M", "C" or "I" (required, no default); 
+        make sure to provide the proper type or some items might be dropped during the reading process
 - **dataset**: should be the name of the dataset from which the data should be taken (defaults to alldata)
 - **items**: is an optional CSV list of fields to write (any other fields will be ignored);
 - **dictfile**: the path to an optional user-defined dictionary in CSV format (the NAACCR XML Tool that
@@ -108,6 +112,7 @@ The only required parameters are the path to the library and the target file. He
         is provided, then this one should be provided as well); the URI can be found as a root attribute of the
         XML dictionary (it usually looks like an internet address, but it's rarely a legit address);
         use spaces to separate multiple URIs
+- **writenum**: should be "yes" or "no" (defaults to "no"); if "yes" then the NAACCR numbers will be written.
 
 A few things to keep in mind:
 - This solution creates a temporary CSV file and lets SAS import that file; it uses the same trick to re-create the data file.
