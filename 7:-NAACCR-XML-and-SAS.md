@@ -14,7 +14,7 @@ With the macros and JAR file available to the SAS program, a typical call to the
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
-  libpath="naaccr-xml-7.9-sas.jar",
+  libpath="naaccr-xml-7.12-sas.jar",
   sourcefile="synthetic-data_naaccr-210-incidence_10-tumors.xml",
   naaccrversion="210",
   recordtype="I",
@@ -29,7 +29,7 @@ Here is another example that references a user-defined dictionary:
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
-  libpath="naaccr-xml-7.9-sas.jar",
+  libpath="naaccr-xml-7.12-sas.jar",
   sourcefile="synthetic-data_naaccr-210-incidence_10-tumors_non-standard.xml",
   naaccrversion="210",
   recordtype="I",
@@ -42,7 +42,8 @@ Here is a description of the available parameters:
 - **libpath**: needs to point to the Java SAS library (path can be relative or absolute)
 - **sourcefile**: needs to point to the XML to import (path can be relative or absolute);
    - if the path ends with ".gz" it will be processed as a GZIP compressed file
-   - if it ends with ".zip", every file inside the zip file will be processed (into the same SAS data set)
+   - if it ends with ".zip", every file inside the zip file will be processed (into the same SAS data set);
+        the inner files can be compressed (".gz") or uncompressed.
    - otherwise it will be processed as an uncompressed file
 - **naaccrversion** should be one of the supported NAACCR versions provided as three digits:
         "140", "150", "160", etc... (this parameter is required, no default);
@@ -50,14 +51,29 @@ Here is a description of the available parameters:
 - **recordtype**: should be "A", "M", "C" or "I" (required, no default); 
         make sure to provide the proper type or some items might be dropped during the reading process
 - **dataset**: should be the name of the dataset into which the data should be loaded (defaults to alldata)
-- **items** is an optional CSV list of fields to read (any other fields will be ignored); if not provided, 
-        the data set will contain all standard items plus any non-standard items provided via the extra dictionary; 
-        be aware that creating a data set containing all items will be MUCH slower than creating one for just a few items, 
-        and so if you only need a handful of items to do your analysis, it is strongly recommended to provide those items 
-        (you can check the official NAACCR documentation to find the NAACCR XML IDs to use in that list)
+- **items**: an optional list of items to read (any items not in the list will be ignored);
+        if not provided, the data set will contain all standard items plus any non-standard items provided
+        via the extra user-defined dictionary (if it was provided).
+        Be aware that creating a data set containing all items will be MUCH slower than creating one for
+        just a few items, and so if you only need a handful of items to do your analysis, it is strongly
+        recommended to provide those items.
+        There are two ways to provide the list:
+        1. Hard code the XML IDs in the SAS code, separate them with a comma:
+                   items="patientIdNumber,tumorRecordNumber,primarySite"
+        2. Provide the path (relative or absolute) to a CSV file:
+                   items="included-items.csv"
+               The first line of the file must be headers; the XML IDs to include are expected to be found
+               in the first column (the file can contain other columns); a simple file would look like this:
+```
+    NAACCR_XML_ID
+    patientIdNumber
+    tumorRecordNumber
+    primarySite
+```
 - **dictfile**: the path to an optional user-defined dictionary in CSV format (the NAACCR XML Tool that
         is distributed with the macros has an option to load an XML dictionary and save it as CSV, 
-        File*Pro can also generate those file); use spaces to separate multiple paths
+        File*Pro can also generate those file); use spaces to separate multiple paths if you need to
+        provide more than one dictionary
 
 Once the "fromxml" data set has been created, it can be used as any other data set:
 ```text
@@ -70,7 +86,7 @@ Calling the write macro is very similar:
 ```text
 %include "write_naaccr_xml_macro.sas";
 %writeNaaccrXml(
-  libpath="naaccr-xml-7.9-sas.jar",
+  libpath="naaccr-xml-7.12-sas.jar",
   targetfile="recreated-from-sas.xml",
   naaccrversion="210",
   recordtype="I",
@@ -82,7 +98,7 @@ Here is an example writing a user-defined dictionary (and writing the NAACCR num
 ```text
 %include "write_naaccr_xml_macro.sas";
 %writeNaaccrXml(
-  libpath="naaccr-xml-7.9-sas.jar",
+  libpath="naaccr-xml-7.12-sas.jar",
   targetfile="recreated-from-sas.xml.gz",
   naaccrversion="210",
   recordtype="I",
@@ -100,14 +116,29 @@ The only required parameters are the path to the library and the target file. He
    - otherwise it will be processed as an uncompressed file
 - **naaccrversion** should be one of the supported NAACCR versions provided as three digits:
         "140", "150", "160", etc... (this parameter is required, no default);
-        make sure to provide the proper version or some items might be dropped during the reading process
+        make sure to provide the proper version or some items might be dropped during the writing process
 - **recordtype**: should be "A", "M", "C" or "I" (required, no default); 
-        make sure to provide the proper type or some items might be dropped during the reading process
+        make sure to provide the proper type or some items might be dropped during the writing process
 - **dataset**: should be the name of the dataset from which the data should be taken (defaults to alldata)
-- **items**: is an optional CSV list of fields to write (any other fields will be ignored);
+- **items**: an optional list of items to write (any items not in the list will be ignored);
+        if not provided, the all items in the data set will be written.
+        There are two ways to provide the list:
+        1. Hard code the XML IDs in the SAS code, separate them with a comma:
+                   ```items="patientIdNumber,tumorRecordNumber,primarySite"```
+        2. Provide the path (relative or absolute) to a CSV file:
+                   ```items="included-items.csv"```
+               The first line of the file must be headers; the XML IDs to include are expected to be found
+               in the first column (the file can contain other columns); a simple file would look like this:
+```
+    NAACCR_XML_ID
+    patientIdNumber
+    tumorRecordNumber
+    primarySite
+```
 - **dictfile**: the path to an optional user-defined dictionary in CSV format (the NAACCR XML Tool that
         is distributed with the macros has an option to load an XML dictionary and save it as CSV, 
-        File*Pro can also generate those file); use spaces to separate multiple paths
+        File*Pro can also generate those file); use spaces to separate multiple paths if you need to
+        provide more than one dictionary
 - **dicturi**: an optional user-defined dictionary URI to reference in the created XML file (if a CSV dictionary
         is provided, then this one should be provided as well); the URI can be found as a root attribute of the
         XML dictionary (it usually looks like an internet address, but it's rarely a legit address);
