@@ -14,7 +14,7 @@ With the macros and JAR file available to the SAS program, a typical call to the
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
-  libpath="naaccr-xml-7.12-sas.jar",
+  libpath="naaccr-xml-8.6-sas.jar",
   sourcefile="synthetic-data_naaccr-210-incidence_10-tumors.xml",
   naaccrversion="210",
   recordtype="I",
@@ -29,7 +29,7 @@ Here is another example that references a user-defined dictionary:
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
-  libpath="naaccr-xml-7.12-sas.jar",
+  libpath="naaccr-xml-8.6-sas.jar",
   sourcefile="synthetic-data_naaccr-210-incidence_10-tumors_non-standard.xml",
   naaccrversion="210",
   recordtype="I",
@@ -74,6 +74,8 @@ Here is a description of the available parameters:
         is distributed with the macros has an option to load an XML dictionary and save it as CSV, 
         File*Pro can also generate those file); use spaces to separate multiple paths if you need to
         provide more than one dictionary
+- **cleanupcsv**: should be "yes" or "no" (defaults to "yes"); if "no" then the tmp CSV file won't be
+        automatically deleted; use this parameter to QC the CSV file or use it to investigate problems.
 
 Once the "fromxml" data set has been created, it can be used as any other data set:
 ```text
@@ -86,7 +88,7 @@ Calling the write macro is very similar:
 ```text
 %include "write_naaccr_xml_macro.sas";
 %writeNaaccrXml(
-  libpath="naaccr-xml-7.12-sas.jar",
+  libpath="naaccr-xml-8.6-sas.jar",
   targetfile="recreated-from-sas.xml",
   naaccrversion="210",
   recordtype="I",
@@ -98,7 +100,7 @@ Here is an example writing a user-defined dictionary (and writing the NAACCR num
 ```text
 %include "write_naaccr_xml_macro.sas";
 %writeNaaccrXml(
-  libpath="naaccr-xml-7.12-sas.jar",
+  libpath="naaccr-xml-8.6-sas.jar",
   targetfile="recreated-from-sas.xml.gz",
   naaccrversion="210",
   recordtype="I",
@@ -141,9 +143,21 @@ The only required parameters are the path to the library and the target file. He
         provide more than one dictionary
 - **dicturi**: an optional user-defined dictionary URI to reference in the created XML file (if a CSV dictionary
         is provided, then this one should be provided as well); the URI can be found as a root attribute of the
-        XML dictionary (it usually looks like an internet address, but it's rarely a legit address);
-        use spaces to separate multiple URIs
+        XML dictionary (it usually looks like an internet address, but it's rarely a legit address; and the macros
+        do not try to connect to that address in any way). Use spaces to separate multiple URIs.
 - **writenum**: should be "yes" or "no" (defaults to "no"); if "yes" then the NAACCR numbers will be written.
+- **cleanupcsv**: should be "yes" or "no" (defaults to "yes"); if "no" then the tmp CSV file won't be
+        automatically deleted; use this parameter to QC the CSV file or use it to investigate problems.
+
+A typical use-case for the write macro is to read an XML file (using the read macro), do something to the data
+and write it back. But an another common use-case is to start from an existing data set. In that case, there are
+a few caveats to keep in mind:
+ - Variable names must be the NAACCR XML IDs (any other variable will be ignored).
+ - Every observation (which represent Tumors) that belong to the same Patient need to have the same value for
+   the "patientIdNumber" variable (otherwise every Tumor will end up in its own Patient and there won’t be
+   any Tumor grouping done).
+ - The Patient values are taken from the first observation (the first Tumor) of that Patient.
+ - The NaaccrData values (the items appearing only once per file) are taken from the first observation.
 
 A few things to keep in mind:
 - This solution creates a temporary CSV file and lets SAS import that file; it uses the same trick to re-create the data file.
