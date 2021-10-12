@@ -164,6 +164,7 @@ A few things to keep in mind:
 - The current solution supports one or multiple user-defined dictionaries (separated by a space); the files must be in the CSV format. The Standalone GUI (also available on the release page) has a menu item to load a given XML dictionary file and to it as a CSV file with the format that is expected by the macros. File*Pro is another software that can create those CSV files for a given dictionary.
 - New lines are translated into the "::" characters and back into new lines when the file is re-created; that means new lines can't be used in analysis within SAS.
 - SAS imposes a restriction of 32 characters for its variable names; the NAACCR XML standard used to have some data items with an NAACCR XML ID longer than 32 characters, but those have been truncated and a 32-character limit is now imposed on all data item names.
+- **If you receive an error about a missing/invalid CLASSPATH**, please check that the path you provided to the JAR library is correct. As a reminder, the path can be relative (if the macros and the JAR are in the same folder) or absolute. When absolute, it's common for the version to appear in the path itself (in addition to the JAR filename); when upgrading to a new version, make sure to update both versions in the path. A safe way to double-check is to search the content of the macro for the old version number.
 
 Other solutions were considered; they worked well on small files but didn't handle large ones very well. Those solutions are explained in the next sections.
 
