@@ -3,7 +3,7 @@ This wiki provides information about the NAACCR XML Java library and the standar
 ## Latest Specifications
 For the latest specifications of the standard, visit the official [NAACCR XML website](https://www.naaccr.org/xml-data-exchange-standard/).
 
-If you have questions about the format, you can post them to on the [NAACCR XML Forum](https://share.naaccr.org/community-home/digestviewer?communitykey=4b227390-b32b-47be-ac55-71965b24bf6f&tab=digestviewer).
+If you have questions about the format, you can post them to on the [NAACCR XML Forum](https://share.naaccr.org/xml-forum).
 
 ## Table of Content
 - [1: NAACCR XML Utility Tool](https://github.com/imsweb/naaccr-xml/wiki/1:-NAACCR-XML-Utility-Tool)
