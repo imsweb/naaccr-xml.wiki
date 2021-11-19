@@ -14,7 +14,7 @@ With the macros and JAR file available to the SAS program, a typical call to the
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
-  libpath="naaccr-xml-8.6-sas.jar",
+  libpath="naaccr-xml-8.7-sas.jar",
   sourcefile="synthetic-data_naaccr-210-incidence_10-tumors.xml",
   naaccrversion="210",
   recordtype="I",
@@ -29,7 +29,7 @@ Here is another example that references a user-defined dictionary:
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
-  libpath="naaccr-xml-8.6-sas.jar",
+  libpath="naaccr-xml-8.7-sas.jar",
   sourcefile="synthetic-data_naaccr-210-incidence_10-tumors_non-standard.xml",
   naaccrversion="210",
   recordtype="I",
@@ -88,7 +88,7 @@ Calling the write macro is very similar:
 ```text
 %include "write_naaccr_xml_macro.sas";
 %writeNaaccrXml(
-  libpath="naaccr-xml-8.6-sas.jar",
+  libpath="naaccr-xml-8.7-sas.jar",
   targetfile="recreated-from-sas.xml",
   naaccrversion="210",
   recordtype="I",
@@ -100,7 +100,7 @@ Here is an example writing a user-defined dictionary (and writing the NAACCR num
 ```text
 %include "write_naaccr_xml_macro.sas";
 %writeNaaccrXml(
-  libpath="naaccr-xml-8.6-sas.jar",
+  libpath="naaccr-xml-8.7-sas.jar",
   targetfile="recreated-from-sas.xml.gz",
   naaccrversion="210",
   recordtype="I",
