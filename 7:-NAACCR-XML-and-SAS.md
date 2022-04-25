@@ -76,6 +76,9 @@ Here is a description of the available parameters:
         provide more than one dictionary
 - **cleanupcsv**: should be "yes" or "no" (defaults to "yes"); if "no" then the tmp CSV file won't be
         automatically deleted; use this parameter to QC the CSV file or use it to investigate problems.
+- **groupeditems**:  should be "yes" or "no" (defaults to "no"); if "yes" then the grouped items will
+        added to the created data set. Note that the "items" parameter has not impact on this one, either
+        all the grouped items are included, or none are.
 
 Once the "fromxml" data set has been created, it can be used as any other data set:
 ```text
