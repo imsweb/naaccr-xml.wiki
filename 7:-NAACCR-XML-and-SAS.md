@@ -29,7 +29,7 @@ Here is another example that references a user-defined dictionary:
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
-  libpath="naaccr-xml-8.7-sas.jar",
+  libpath="naaccr-xml-9.0-sas.jar",
   sourcefile="synthetic-data_naaccr-210-incidence_10-tumors_non-standard.xml",
   naaccrversion="210",
   recordtype="I",
