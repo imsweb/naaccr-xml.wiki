@@ -1,3 +1,5 @@
+**Update (9/20/2022) - The main purpose of the NAACCR XML Utility Tool was flat-to-xml and xml-to-flat conversions. NAACCR 18 was the last NAACCR version to require those conversations. Because of that, NAACCR 23 will be the last NAACCR version supported by the tool; it will be retired sometimes in 2023. Every feature currently supported by the tool is also supported if File*Pro (see link under), making it a good replacement candidate.**
+
 While this GitHub project hosts a Java NAACCR XML library that is intended to be embedded into other software, it also provides a standalone GUI tool that provides a more user-friendly environment for processing NAACCR XML data files.
 
 >As of version 5.0, the tool does not require Java to be installed on your computer. Instead it uses its own embedded runtime environment. That is true only for Windows machines.
