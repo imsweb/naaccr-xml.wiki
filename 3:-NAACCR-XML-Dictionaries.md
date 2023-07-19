@@ -38,7 +38,6 @@ Note that there is no syntax differences between a base dictionary and a user-de
 
 ## Creating your own user dictionary
 Several tools can be used to create your own user-defined dictionary:
-- The [XML Utility Tool](https://github.com/imsweb/naaccr-xml/wiki/1:-NAACCR-XML-Utility-Tool) is a simple standalone software maintained with this library.
 - [File*Pro](https://seer.cancer.gov/tools/filepro/) is a more complex software provided by SEER.
 - [XMLExchange Plus](https://www.cdc.gov/cancer/npcr/tools/registryplus/xml-exchange-plus.htm) is another more complex software provided by NPCR.
 
@@ -78,3 +77,5 @@ That utility class also contains a method to create a NAACCR ID (used for the "n
 7. The first word is uncapitalized, the other words are capitalized. All abbreviations are considered words (so EOD becomes Eod).
 8. All the words are concatenated back together.
 9. The resulting ID is manually reviewed to ensure it is no more than 32 characters.
+
+File*Pro allows has an option to derive the ID from an item name using those rules.
