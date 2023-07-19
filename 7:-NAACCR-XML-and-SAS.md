@@ -14,9 +14,9 @@ With the macros and JAR file available to the SAS program, a typical call to the
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
-  libpath="naaccr-xml-9.0-sas.jar",
-  sourcefile="synthetic-data_naaccr-210-incidence_10-tumors.xml",
-  naaccrversion="210",
+  libpath="naaccr-xml-10.0-sas.jar",
+  sourcefile="synthetic-data_naaccr-240-incidence_10-tumors.xml",
+  naaccrversion="240",
   recordtype="I",
   dataset=fromxml,
   items="patientIdNumber,primarySite"
@@ -24,14 +24,14 @@ With the macros and JAR file available to the SAS program, a typical call to the
 ```
 Note that the only required parameters are the path to the library and the source file. Others have a default. 
 
-Here is another example that references a user-defined dictionary:
+Here is another example that references a user-defined dictionary (note that multiple dictionaries need to be separated by a semi-column):
 
 ```text
 %include "read_naaccr_xml_macro.sas";
 %readNaaccrXml(
-  libpath="naaccr-xml-9.0-sas.jar",
-  sourcefile="synthetic-data_naaccr-210-incidence_10-tumors_non-standard.xml",
-  naaccrversion="210",
+  libpath="naaccr-xml-10.0-sas.jar",
+  sourcefile="synthetic-data_naaccr-240-incidence_10-tumors_non-standard.xml",
+  naaccrversion="240",
   recordtype="I",
   dataset=fromxml,
   items="patientIdNumber,primarySite,myVariable",
@@ -76,11 +76,15 @@ Here is a description of the available parameters:
         computed from the directory containing the macro (in other words, the dictionary CSV file can be
         copied in the same directory as the macro and referenced by its filename only). Use semicolon to
         separate multiple paths if you need to provide more than one dictionary.
-- **cleanupcsv**: should be "yes" or "no" (defaults to "yes"); if "no" then the tmp CSV file won't be
-        automatically deleted; use this parameter to QC the CSV file or use it to investigate problems.
+- **cleanuptempfiles**: cleanuptempfiles should be "yes" or "no" (defaults to "yes"); if "no" then the tmp flat and format files
+        won't be automatically deleted; use this parameter to QC those files when investigating issues.
 - **groupeditems**:  should be "yes" or "no" (defaults to "no"); if "yes" then the grouped items will
         added to the created data set. Note that the "items" parameter has not impact on this one, either
         all the grouped items are included, or none are.
+
+Note that the macro creates a temp fixed-column and input SAS format file in the same folder as the source file;
+those files will be automatically deleted by the macro when its done executing (unless the 'cleanuptempfiles'
+parameter is set to 'no').
 
 Once the "fromxml" data set has been created, it can be used as any other data set:
 ```text
@@ -93,9 +97,9 @@ Calling the write macro is very similar:
 ```text
 %include "write_naaccr_xml_macro.sas";
 %writeNaaccrXml(
-  libpath="naaccr-xml-9.0-sas.jar",
+  libpath="naaccr-xml-10.0-sas.jar",
   targetfile="recreated-from-sas.xml",
-  naaccrversion="210",
+  naaccrversion="240",
   recordtype="I",
   dataset=fromxml
 );
@@ -105,9 +109,9 @@ Here is an example writing a user-defined dictionary (and writing the NAACCR num
 ```text
 %include "write_naaccr_xml_macro.sas";
 %writeNaaccrXml(
-  libpath="naaccr-xml-9.0-sas.jar",
+  libpath="naaccr-xml-10.0-sas.jar",
   targetfile="recreated-from-sas.xml.gz",
-  naaccrversion="210",
+  naaccrversion="240",
   recordtype="I",
   writenum="yes",
   dataset=fromxml,
@@ -153,8 +157,8 @@ The only required parameters are the path to the library and the target file. He
         XML dictionary (it usually looks like an internet address, but it's rarely a legit address; and the macros
         do not try to connect to that address in any way). Use semicolon to separate multiple URIs.
 - **writenum**: should be "yes" or "no" (defaults to "no"); if "yes" then the NAACCR numbers will be written.
-- **cleanupcsv**: should be "yes" or "no" (defaults to "yes"); if "no" then the tmp CSV file won't be
-        automatically deleted; use this parameter to QC the CSV file or use it to investigate problems.
+- cleanuptempfiles should be "yes" or "no" (defaults to "yes"); if "no" then the tmp flat and format files
+        won't be automatically deleted; use this parameter to QC those files when investigating issues.
 
 A typical use-case for the write macro is to read an XML file (using the read macro), do something to the data
 and write it back. But an another common use-case is to start from an existing data set. In that case, there are
@@ -167,13 +171,13 @@ a few caveats to keep in mind:
  - The NaaccrData values (the items appearing only once per file) are taken from the first observation.
 
 A few things to keep in mind:
-- This solution creates a temporary CSV file and lets SAS import that file; it uses the same trick to re-create the data file.
-- The current solution supports one or multiple user-defined dictionaries (separated by a space); the files must be in the CSV format. The Standalone GUI (also available on the release page) has a menu item to load a given XML dictionary file and to it as a CSV file with the format that is expected by the macros. File*Pro is another software that can create those CSV files for a given dictionary.
+- This solution creates a temporary flat file as well as a temporary SAS format file that defines all the variables. Those files will be automatically deleted by the macro when its done executing (unless the 'cleanuptempfiles' parameter is set to 'no').
+- The current solution supports one or multiple user-defined dictionaries separated by a semi-colon (the NAACCR XML standard specifies that multiple dictionary URI in a data file must be separated by a space, but the macros need a path to a dictionary file, not a dictionary URI, and those can contain spaces; that's why the file path separator is a semi-column instead). The dictionary files must be in the CSV format. The free File*Pro software available on the SEER website can create those CSV files for a given dictionary.
 - New lines are translated into the "::" characters and back into new lines when the file is re-created; that means new lines can't be used in analysis within SAS.
-- SAS imposes a restriction of 32 characters for its variable names; the NAACCR XML standard used to have some data items with an NAACCR XML ID longer than 32 characters, but those have been truncated and a 32-character limit is now imposed on all data item names.
-- **If you receive an error about a missing/invalid CLASSPATH**, please check that the path you provided to the JAR library is correct. As a reminder, the path can be relative (if the macros and the JAR are in the same folder) or absolute. When absolute, it's common for the version to appear in the path itself (in addition to the JAR filename); when upgrading to a new version, make sure to update both versions in the path. A safe way to double-check is to search the content of the macro for the old version number.
+- SAS imposes a restriction of 32 characters for its variable names; the NAACCR XML standard used to have some data items with an NAACCR XML ID longer than 32 characters, but those have been truncated and a 32-character limit is now imposed on all data item IDs.
+- **If you receive an error about a missing/invalid CLASSPATH**, please check that the path you provided to the JAR library is correct. As a reminder, the path can be relative (if the macros and the JAR are in the same folder) or absolute. When absolute, it's common for the version to appear in the path itself (in addition to the JAR filename); when upgrading to a new version, make sure to update both versions in the path. The path an also appear multiple times in your program; a safe way to double-check is to search the content of the macro for the old version number.
 
-Other solutions were considered; they worked well on small files but didn't handle large ones very well. Those solutions are explained in the next sections.
+Other solutions were considered to read/write NAACCR XML in SAS; they worked well on small files but didn't handle large ones very well. Those solutions are explained in the next sections.
 
 ## Reading NAACCR XML using an XML Mapper
 
