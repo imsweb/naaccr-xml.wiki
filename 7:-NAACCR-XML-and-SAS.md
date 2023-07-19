@@ -70,9 +70,8 @@ Here is a description of the available parameters:
     tumorRecordNumber
     primarySite
 ```
-- **dictfile**: path to an optional user-defined dictionary in CSV format (the NAACCR XML Tool that
-        is distributed with the macros has an option to load an XML dictionary and save it as CSV);
-        File*Pro can also generate those files). Path can be relative or absolute; if relative, it will be
+- **dictfile**: path to an optional user-defined dictionary in CSV format (the free File*Pro software available 
+        on the SEER website can generate those files). Path can be relative or absolute; if relative, it will be
         computed from the directory containing the macro (in other words, the dictionary CSV file can be
         copied in the same directory as the macro and referenced by its filename only). Use semicolon to
         separate multiple paths if you need to provide more than one dictionary.
@@ -146,9 +145,8 @@ The only required parameters are the path to the library and the target file. He
     tumorRecordNumber
     primarySite
 ```
-- **dictfile**: path to an optional user-defined dictionary in CSV format (the NAACCR XML Tool that
-        is distributed with the macros has an option to load an XML dictionary and save it as CSV);
-        File*Pro can also generate those files). Path can be relative or absolute; if relative, it will be
+- **dictfile**: path to an optional user-defined dictionary in CSV format (the free File*Pro software available 
+        on the SEER website can generate those files). Path can be relative or absolute; if relative, it will be
         computed from the directory containing the macro (in other words, the dictionary CSV file can be
         copied in the same directory as the macro and referenced by its filename only). Use semicolon to
         separate multiple paths if you need to provide more than one dictionary.
