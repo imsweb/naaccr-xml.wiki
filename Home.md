@@ -5,6 +5,14 @@ For the latest specifications of the standard, visit the official [NAACCR XML we
 
 If you have questions about the format, you can post them to on the [NAACCR XML Forum](https://share.naaccr.org/xml-forum).
 
+## Release notifications
+To be notified when the library or the SAS macros are released, follow these steps:
+
+1. Create an account on GitHub and associate it with the email that should receive the notifications.
+2. On the [home page](https://github.com/imsweb/naaccr-xml/) of the project, click the Watch button.
+3. Click on the "Custom" option, and select the "Releases" option.
+4. Click Apply. 
+
 ## Table of Content
 - [1: NAACCR XML Utility Tool](https://github.com/imsweb/naaccr-xml/wiki/1:-NAACCR-XML-Utility-Tool)
 - [2: Sample Data Files](https://github.com/imsweb/naaccr-xml/wiki/2:-Sample-Data-Files)
