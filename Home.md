@@ -21,4 +21,5 @@ To be notified when the library or the SAS macros are released, follow these ste
 - [5: XML Namespaces](https://github.com/imsweb/naaccr-xml/wiki/5:-XML-Namespaces)
 - [6: XML Extensions](https://github.com/imsweb/naaccr-xml/wiki/6:-XML-Extensions)
 - [7: NAACCR XML and SAS](https://github.com/imsweb/naaccr-xml/wiki/7:-NAACCR-XML-and-SAS)
+- [8: New dateTime data type](https://github.com/imsweb/naaccr-xml/wiki/8:-New-dateTime-data-type)
 
