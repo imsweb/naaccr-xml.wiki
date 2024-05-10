@@ -16,7 +16,7 @@ The following describes the new format:
 - Fractions of a second (which is a dot followed by 1 to 9 digits for different precisions) is not allowed in NAACCR XML.
 - Time zone can be the letter 'Z' (representing UTC time), or an offset of UTC (plus/minus a number of hours and minutes).
 
-The minimum length of `dataTime` values is 4 (for a single year) while the maximum length is 25 (for a full date and time with a UTC offset).
+The minimum length of `dateTime` values is 4 (for a single year) while the maximum length is 25 (for a full date and time with a UTC offset).
 
 Note that this new data type is not compatible with the simpler `date` data type (which is 4, 6 or 8 digits) because this new one uses dashes between the year, month and day.  The old `date` data type is still very much in use for most of the defined date data items, and there is no plan to retire it.
 
