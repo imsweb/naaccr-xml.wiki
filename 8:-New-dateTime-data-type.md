@@ -4,7 +4,7 @@ The goal is to transmit date values that include a time portion.  NAACCR 25 was 
 
 The data type is based on the well accepted [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601) that allows timestamps to be provided based on UTC (Universal Time Coordinated).
 
-It aligns with the [FHIR dateTime format](https://hl7.org/fhir/datatypes.html) which is itself a subset of the ISO 8601 specifications. Unlike the FHIRE format, NAACCR XML doesn't allow fractions of a second to be provided.
+It aligns with the [FHIR dateTime format](https://hl7.org/fhir/datatypes.html) which is itself a subset of the ISO 8601 specifications. Unlike the FHIR format, NAACCR XML doesn't allow fractions of a second to be provided.
 
 The following describes the new format:
 
@@ -13,6 +13,7 @@ The following describes the new format:
 - The time portion is separated by the letter 'T'.
 - If a time portion is provided, a time zone must be provided.
 - Hour, minute and seconds are separated by a colon (they must all be 2 digits).
+- Fractions of a second (which is a dot followed by 1 to 9 digits for different precisions) is not allowed in NAACCR XML.
 - Time zone can be the letter 'Z' (representing UTC time), or an offset of UTC (plus/minus a number of hours and minutes).
 
 The minimum length of `dataTime` values is 4 (for a single year) while the maximum length is 25 (for a full date and time with a UTC offset).
