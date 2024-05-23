@@ -1,6 +1,8 @@
 Specifications 1.8 introduced a new data type `dateTime`.
 
-The goal is to transmit date values that include a time portion.  NAACCR 25 was the first version to use that new data type.
+Note that the existing `date` data type is still very much in use for most of the defined date data items, and there is no plan to change that. Only a few data items were changed in NAACCR 25 to start using this new type.
+
+The goal of the new type is to transmit date values that include a time portion.
 
 The data type is based on the well accepted [ISO 8601 format](https://en.wikipedia.org/wiki/ISO_8601) that allows timestamps to be provided based on UTC (Universal Time Coordinated).
 
@@ -18,7 +20,7 @@ The following describes the new format:
 
 The minimum length of `dateTime` values is 4 (for a single year) while the maximum length is 25 (for a full date and time with a UTC offset).
 
-Note that this new data type is not compatible with the simpler `date` data type (which is 4, 6 or 8 digits) because this new one uses dashes between the year, month and day.  The old `date` data type is still very much in use for most of the defined date data items, and there is no plan to retire it.
+Note that this new data type is not compatible with the simpler `date` data type (which is 4, 6 or 8 digits) because this new one uses dashes between the year, month and day.  But as mentioned earlier, the existing `date` data type is still very much in use for most of the defined date data items, and there is no plan to retire it.
 
 The following regular expression can be used to validate the new data type:
 
