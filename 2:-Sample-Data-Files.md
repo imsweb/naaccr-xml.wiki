@@ -2,6 +2,14 @@
 
 The following sample files can be used to test your software (they don't contain values for all data items; the files were created using a synthetic data generator library, see its [project home page](https://github.com/imsweb/data-generator) for a list of data items currently supported):
 
+**NAACCR 25**
+- Incidence 10 tumors ([naaccr-xml-sample-v250-incidence-10.xml.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v250-incidence-10.xml.gz))
+- Incidence 100 tumors ([naaccr-xml-sample-v250-incidence-100.xml.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v250-incidence-100.xml.gz))
+- Incidence 1000 tumors ([naaccr-xml-sample-v250-incidence-1000.xml.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v250-incidence-1000.xml.gz))
+- Abstract 10 tumors ([naaccr-xml-sample-v250-abstract-10.xml.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v250-abstract-10.xml.gz))
+- Abstract 100 tumors ([naaccr-xml-sample-v250-abstract-100.xml.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v250-abstract-100.xml.gz))
+- Abstract 1000 tumors ([naaccr-xml-sample-v250-abstract-1000.xml.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v250-abstract-1000.xml.gz))
+
 **NAACCR 24**
 - Incidence 10 tumors ([naaccr-xml-sample-v240-incidence-10.xml.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v240-incidence-10.xml.gz))
 - Incidence 100 tumors ([naaccr-xml-sample-v240-incidence-100.xml.gz](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-sample-v240-incidence-100.xml.gz))
@@ -52,6 +60,7 @@ The Java library uses a set of valid and invalid sample files to make sure it im
 
 That set can be used by other software to make sure they also implement the standard correctly.
 
+- [naaccr-xml-samples-v250.zip](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-samples-v250.zip)
 - [naaccr-xml-samples-v240.zip](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-samples-v240.zip)
 - [naaccr-xml-samples-v230.zip](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-samples-v230.zip)
 - [naaccr-xml-samples-v220.zip](https://github.com/imsweb/naaccr-xml/raw/master/docs/samples/naaccr-xml-samples-v220.zip)
