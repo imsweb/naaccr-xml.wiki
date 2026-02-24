@@ -6,8 +6,6 @@ Feel free to checkout this [NAACCR 2018 oral presentation](https://github.com/im
 
 The recommended way to handle NAACCR XML in SAS is to call a Java Archive (JAR) from the SAS program and let it do the work. Two macros were created (readNaaccrXml and writeNaaccrXml) to hide the complexity of interacting with Java code.
 
-**!!! Java Compatibility !!!**
-
 Because of Java compatibility, as of version 11.0 of the macros (released on July 2024), the minimum version of SAS that can run them is SAS 9.4M6. Any SAS version older than that won't be compatible with the macros and a message similar to this will be shown in the logs:
 
 ```
@@ -15,7 +13,9 @@ java.lang.UnsupportedClassVersionError: com/imsweb/naaccrxml/sas/SasXmlToFlat : 
 major.minor version 52.0
 ```
 
-You will need to download the NAACCR XML SAS JAR file and macros and reference them in your SAS program. Those resources are included in the zipped distribution found on the [release page of this GitHub project](https://github.com/imsweb/naaccr-xml/releases). After unzipping the file, you will find them in the "sas" folder of the installation.
+If you encounter that message, the only options are to keep using an older version of the macros, or to upgrade your SAS environment.
+
+To read and/or write NAACCR XML files, you will need to download the NAACCR XML SAS JAR file and macros and reference them in your SAS program. Those resources are included in the zipped distribution found on the [release page of this GitHub project](https://github.com/imsweb/naaccr-xml/releases). After unzipping the file, you will find them in the "sas" folder of the installation.
 
 You can also find the macros in [this GitHub project](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/macro), as well as some [example programs](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/example) (they are very similar to the examples listed on this page).
 
@@ -60,25 +60,29 @@ Here is a description of the available parameters:
 - **recordtype**: should be "A", "M", "C" or "I" (required, no default); 
         make sure to provide the proper type or some items might be dropped during the reading process
 - **dataset**: should be the name of the dataset into which the data should be loaded (defaults to alldata)
-- **items**: an optional list of items to read (any items not in the list will be ignored);
-        if not provided, the data set will contain all standard items plus any non-standard items provided
-        via the extra user-defined dictionary (if it was provided).
-        Be aware that creating a data set containing all items will be MUCH slower than creating one for
+- **items**: an optional list of items to include (only those will be processed) or exclude
+        (those won't be processed). If not provided, the data set will contain all standard items plus
+        any non-standard items provided via the extra user-defined dictionary (if it was provided).
+        There are three ways to provide the list:
+        <br>
+        <br>1. Hard code the XML IDs to include in the SAS code, separate them with a comma:
+            <br>&nbsp;&nbsp;&nbsp;items="patientIdNumber,tumorRecordNumber,primarySite"
+        <br>2. Hard code the XML IDs to exclude in the SAS code by starting the list with a dash:
+            <br>&nbsp;&nbsp;&nbsp;items="-patientIdNumber,tumorRecordNumber,primarySite"
+        <br>3. Provide the path (relative or absolute) to a CSV file of items to include:
+            <br>&nbsp;&nbsp;&nbsp;items="included-items.csv"
+        <br>The first line of the file must be headers; the XML IDs to include are expected to be found
+        in the first column (the file can contain other columns); a simple file would look like this:
+        <br>
+           <br>NAACCR_XML_ID
+           <br>patientIdNumber
+           <br>tumorRecordNumber
+           <br>primarySite
+        <br>
+        <br>Be aware that creating a data set containing all items will be MUCH slower than creating one for
         just a few items, and so if you only need a handful of items to do your analysis, it is strongly
         recommended to provide those items.
-        There are two ways to provide the list:
-        1. Hard code the XML IDs in the SAS code, separate them with a comma:
-                   items="patientIdNumber,tumorRecordNumber,primarySite"
-        2. Provide the path (relative or absolute) to a CSV file:
-                   items="included-items.csv"
-               The first line of the file must be headers; the XML IDs to include are expected to be found
-               in the first column (the file can contain other columns); a simple file would look like this:
-```
-    NAACCR_XML_ID
-    patientIdNumber
-    tumorRecordNumber
-    primarySite
-```
+        The NAACCR XML IDs for the standard items can be found on the NAACCR website.
 - **dictfile**: path to an optional user-defined dictionary in CSV format (the free File*Pro software available 
         on the SEER website can generate those files). Path can be relative or absolute; if relative, it will be
         computed from the directory containing the macro (in other words, the dictionary CSV file can be
@@ -139,21 +143,25 @@ The only required parameters are the path to the library and the target file. He
 - **recordtype**: should be "A", "M", "C" or "I" (required, no default); 
         make sure to provide the proper type or some items might be dropped during the writing process
 - **dataset**: should be the name of the dataset from which the data should be taken (defaults to alldata)
-- **items**: an optional list of items to write (any items not in the list will be ignored);
-        if not provided, the all items in the data set will be written.
-        There are two ways to provide the list:
-        1. Hard code the XML IDs in the SAS code, separate them with a comma:
-                   ```items="patientIdNumber,tumorRecordNumber,primarySite"```
-        2. Provide the path (relative or absolute) to a CSV file:
-                   ```items="included-items.csv"```
-               The first line of the file must be headers; the XML IDs to include are expected to be found
-               in the first column (the file can contain other columns); a simple file would look like this:
-```
-    NAACCR_XML_ID
-    patientIdNumber
-    tumorRecordNumber
-    primarySite
-```
+- **items**: an optional list of items to include (only those will be processed) or exclude
+        (those won't be processed). If not provided, the file will contain all standard items plus
+        any non-standard items provided via the extra user-defined dictionary (if it was provided).
+        There are three ways to provide the list:
+        <br>
+        <br>1. Hard code the XML IDs to include in the SAS code, separate them with a comma:
+            <br>&nbsp;&nbsp;&nbsp;items="patientIdNumber,tumorRecordNumber,primarySite"
+        <br>2. Hard code the XML IDs to exclude in the SAS code by starting the list with a dash:
+            <br>&nbsp;&nbsp;&nbsp;items="-patientIdNumber,tumorRecordNumber,primarySite"
+        <br>3. Provide the path (relative or absolute) to a CSV file of items to include:
+            <br>&nbsp;&nbsp;&nbsp;items="included-items.csv"
+        <br>The first line of the file must be headers; the XML IDs to include are expected to be found
+        in the first column (the file can contain other columns); a simple file would look like this:
+        <br>
+           <br>NAACCR_XML_ID
+           <br>patientIdNumber
+           <br>tumorRecordNumber
+           <br>primarySite
+        <br>
 - **dictfile**: path to an optional user-defined dictionary in CSV format (the free File*Pro software available 
         on the SEER website can generate those files). Path can be relative or absolute; if relative, it will be
         computed from the directory containing the macro (in other words, the dictionary CSV file can be
