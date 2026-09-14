@@ -2,7 +2,7 @@ This page contains resources related to reading/writing NAACCR XML data files wi
 
 Feel free to checkout this [NAACCR 2018 oral presentation](https://github.com/imsweb/naaccr-xml/blob/master/docs/sas/NAACCR2018_depry.pdf) (PDF) about NAACCR XML and SAS.
 
-## Reading/Writing NAACCR XML using Java
+## Reading/Writing NAACCR XML using macros calling a Java program
 
 The recommended way to handle NAACCR XML in SAS is to call a Java Archive (JAR) from the SAS program and let it do the work. Two macros were created (readNaaccrXml and writeNaaccrXml) to hide the complexity of interacting with Java code.
 
@@ -18,6 +18,8 @@ If you encounter that message, the only options are to keep using an older versi
 To read and/or write NAACCR XML files, you will need to download the NAACCR XML SAS JAR file and macros and reference them in your SAS program. Those resources are included in the zipped distribution found on the [release page of this GitHub project](https://github.com/imsweb/naaccr-xml/releases). After unzipping the file, you will find them in the "sas" folder of the installation.
 
 You can also find the macros in [this GitHub project](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/macro), as well as some [example programs](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/example) (they are very similar to the examples listed on this page).
+
+### Using the read NAACCR XML macro
 
 With the macros and JAR file available to the SAS program, a typical call to the read macro will look like this (the version of the JAR file might need to be updated):
 ```text
@@ -95,7 +97,7 @@ Here is a description of the available parameters:
         all the grouped items are included, or none are.
 
 Note that the macro creates a temp fixed-column and input SAS format file in the same folder as the source file;
-those files will be automatically deleted by the macro when its done executing (unless the 'cleanuptempfiles'
+those files will automatically be deleted by the macro when its done executing (unless the 'cleanuptempfiles'
 parameter is set to 'no').
 
 Once the "fromxml" data set has been created, it can be used as any other data set:
@@ -104,6 +106,8 @@ proc freq data=fromxml;
     tables primarySite;
 run;
 ```
+
+### Using the write NAACCR XML macro
 
 Calling the write macro is very similar:
 ```text
@@ -172,8 +176,13 @@ The only required parameters are the path to the library and the target file. He
         XML dictionary (it usually looks like an internet address, but it's rarely a legit address; and the macros
         do not try to connect to that address in any way). Use semicolon to separate multiple URIs.
 - **writenum**: should be "yes" or "no" (defaults to "no"); if "yes" then the NAACCR numbers will be written.
-- cleanuptempfiles should be "yes" or "no" (defaults to "yes"); if "no" then the tmp flat and format files
+- **cleanuptempfiles** should be "yes" or "no" (defaults to "yes"); if "no" then the tmp flat and format files
         won't be automatically deleted; use this parameter to QC those files when investigating issues.
+- **grouptumors** should be "yes" or "no" (defaults to "yes"); if "yes" then the tumors that have the same
+        patient ID number (and appearing together in the observations) will be grouped under one Patient tag;
+        if "no", each tumor will appear under its own Patient tag (and every Patient will contain exactly one Tumor).
+- **specs** is the specifications version to write to the data file (typically something like X.X); it's optional 
+        and the library default value is used if not provided.
 
 A typical use-case for the write macro is to read an XML file (using the read macro), do something to the data
 and write it back. But an another common use-case is to start from an existing data set. In that case, there are
@@ -192,9 +201,11 @@ A few things to keep in mind:
 - SAS imposes a restriction of 32 characters for its variable names; the NAACCR XML standard used to have some data items with an NAACCR XML ID longer than 32 characters, but those have been truncated and a 32-character limit is now imposed on all data item IDs.
 - **If you receive an error about a missing/invalid CLASSPATH**, please check that the path you provided to the JAR library is correct. As a reminder, the path can be relative (if the macros and the JAR are in the same folder) or absolute. When absolute, it's common for the version to appear in the path itself (in addition to the JAR filename); when upgrading to a new version, make sure to update both versions in the path. The path an also appear multiple times in your program; a safe way to double-check is to search the content of the macro for the old version number.
 
+## Reading/Writing NAACCR XML using other methods (old attempts)
+
 Other solutions were considered to read/write NAACCR XML in SAS; they worked well on small files but didn't handle large ones very well. Those solutions are explained in the next sections.
 
-## Reading NAACCR XML using an XML Mapper
+### Reading NAACCR XML using an XML Mapper
 
 Resources: [https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/read/xmlmapper](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/archive/read/xmlmapper)
 
@@ -206,7 +217,7 @@ Unfortunately, that method gets slow for large data files.
 
 One way to make it faster is to limit the number of variables that the XML Mapper needs to process. That requires a new XML Mapper file defining only a subset of the variables, and so this is really not convenient.
 
-## Writing NAACCR XML using a tagset
+### Writing NAACCR XML using a tagset
 
 Resources: [https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/write/tagset](https://github.com/imsweb/naaccr-xml/tree/master/docs/sas/archive/write/tagset)
 
